@@ -40,15 +40,16 @@ object OcrBillParser {
     }
 
     private fun parseCandidateLine(line: String, fallbackDateIso: String): ParsedBillCandidate? {
-        if (line.length < 6) return null
-        val codeMatch = cptOrCdtRegex.find(line) ?: return null
-        val code = codeMatch.value.uppercase()
-        if (isLikelyZipOrPhone(line, code)) return null
-
-        val amounts = moneyRegex.findAll(line)
-            .mapNotNull { MoneyCents.parseToCentsOrNull(it.groupValues[1]) }
-            .toList()
-        if (amounts.isEmpty()) return null
+        val codeMatch = if (line.length >= 6) cptOrCdtRegex.find(line) else null
+        val code = codeMatch?.value?.uppercase()
+        val amounts = if (code != null && !isLikelyZipOrPhone(line, code)) {
+            moneyRegex.findAll(line)
+                .mapNotNull { MoneyCents.parseToCentsOrNull(it.groupValues[1]) }
+                .toList()
+        } else {
+            emptyList()
+        }
+        if (codeMatch == null || code == null || amounts.isEmpty()) return null
 
         val billed = amounts.first()
         val patient = if (amounts.size >= 2) amounts.last() else billed
