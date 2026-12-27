@@ -1,22 +1,21 @@
-# Privacy Policy [PT-BR]
+# MediTally — Política de Privacidade
 
-# MediTally Privacy Policy
+**Desenvolvedor:** Northfield Software LTD (Maani Singh)  
+**Endereço:** 89 Queens Head Road, Birmingham, Reino Unido  
+**E-mail de Suporte:** maanindersinghsidhu@gmail.com  
+**Política Online:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#meditally
 
-**Developer:** Northfield Software LTD (Maani Singh)  
-**Address:** 89 Queens Head Road, Birmingham, UK  
-**Contact Email:** maanindersinghsidhu@gmail.com  
-**Online Policy:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#meditally
+## 1. Privacidade de Faturamento Médico e Odontológico Local-First
+O MediTally realiza verificação aritmética de faturas detalhadas, detecção de CPT/CDT duplicados, verificações de desmembramento no estilo NCCI e extração OCR no próprio dispositivo de forma totalmente offline em seu Android. Suas reclamações, itens de linha e PDFs de portais escaneados permanecem no armazenamento Room local por padrão.
 
-## 1. Local-First Medical & Dental Billing Privacy
-MediTally performs itemized bill arithmetic verification, duplicate CPT/CDT detection, NCCI-style unbundling checks, and on-device OCR extraction entirely offline on your Android device. Your claims, line items, and scanned portal PDFs remain in local Room storage by default.
+## 2. Sincronização em Nuvem Opcional, Faturamento e Firebase AI Logic (Pro)
+- **Zero Login Obrigatório:** Você nunca precisa de uma conta para auditar faturas hospitalares ou EOBs.
+- **Google Play Billing:** Assinaturas e compras vitalícias são processadas diretamente pela Biblioteca de Faturamento do Google Play; o MediTally armazena apenas o status de direito local sem coletar dados de cartões de pagamento.
+- **Login Opcional com o Google:** Se você optar pela Sincronização do Cofre em Nuvem Familiar, a autenticação utiliza o Google Credential Manager vinculado ao seu locatário privado (`meditally-dfpmb`) e sincroniza apenas os seus registros de reclamações para o seu caminho no Firestore pertencente ao usuário (`/users/{uid}/...`).
+- **Análise Opcional com Gemini 2.5 Flash:** Quando você toca explicitamente em Analisar Fatura no modo Pro, o texto da reclamação selecionado ou os dados de imagem da fatura são transmitidos via Firebase AI Logic (`gemini-2.5-flash`) exclusivamente para retornar seu resumo CPT estruturado e o rascunho da carta de disputa.
 
-## 2. Optional Cloud Sync & Firebase AI Logic (Pro)
-- **Zero Forced Login:** You never need an account to audit hospital bills or EOBs.
-- **Optional Google Sign-In:** If you opt in to Family Cloud Vault Sync, authentication uses Google Credential Manager scoped to your private tenant (`meditally-dfpmb`) and syncs only your claim records to your user-owned Firestore path (`/users/{uid}/...`).
-- **Optional Gemini 2.5 Flash Analysis:** When you explicitly tap Analyze Bill in Pro mode, selected claim text or bill image data is transmitted via Firebase AI Logic (`gemini-2.5-flash`) solely to return your structured CPT summary and dispute letter draft.
+## 3. Zero Rastreadores de Anúncios de Terceiros
+O MediTally não contém SDKs de publicidade, zero análises comportamentais de terceiros e nunca vende ou compartilha informações pessoais de saúde ou faturamento.
 
-## 3. Zero Third-Party Ad Trackers
-MediTally contains zero advertising SDKs, zero third-party behavioral analytics, and never sells or shares personal health or billing information.
-
-## 4. Data Export & Deletion
-You may export your data anytime as CSV, JSON, or PDF, or delete claims permanently from the Dispute Vault. To request cloud record deletion, contact `maanindersinghsidhu@gmail.com`.
+## 4. Exportação e Exclusão de Dados
+Você pode exportar seus dados a qualquer momento como CSV, JSON ou PDF, excluir reclamações permanentemente do Cofre de Disputas ou excluir sua conta do Cloud Vault e registros do Firestore diretamente no Cofre de Disputas ("Excluir Dados na Nuvem"). Você também pode solicitar a exclusão de registros na nuvem enviando um e-mail para `maanindersinghsidhu@gmail.com`.

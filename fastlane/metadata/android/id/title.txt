@@ -1,1 +1,1 @@
-MediTally: Tagihan Medis & EOB
+MediTally: Audit Tagihan & EOB

@@ -181,9 +181,7 @@ fun PaywallSheet(
             }
 
             Text(
-                text = "Monthly and annual subscriptions renew automatically via Google Play unless " +
-                    "canceled at least 24 hours before renewal in Google Play Subscriptions. " +
-                    "Lifetime is a single non-renewing purchase.",
+                text = stringResource(R.string.paywall_auto_renewal_notice),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

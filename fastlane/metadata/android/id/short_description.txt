@@ -1,1 +1,1 @@
-Audit tagihan RS & EOB offline, deteksi kode CPT duplikat & kesalahan.
+Audit tagihan medis & EOB offline, deteksi duplikat CPT & salah tagih

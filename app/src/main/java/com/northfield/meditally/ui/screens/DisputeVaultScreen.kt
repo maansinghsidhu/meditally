@@ -243,12 +243,9 @@ fun DisputeVaultScreen(
             onDismissRequest = { showDeleteCloudConfirm = false },
             modifier = Modifier.semantics { testTagsAsResourceId = true },
             containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-            title = { Text("Delete Cloud Vault Account?") },
+            title = { Text(stringResource(R.string.dialog_delete_cloud_title)) },
             text = {
-                Text(
-                    "Permanently deletes your Cloud Vault Firestore records and Firebase Auth account. " +
-                        "Local claims stay on this device.",
-                )
+                Text(stringResource(R.string.dialog_delete_cloud_body))
             },
             confirmButton = {
                 TextButton(
@@ -449,7 +446,7 @@ private fun CloudVaultSyncCard(
                             .defaultMinSize(minHeight = 48.dp)
                             .testTag("btn_delete_cloud_account"),
                     ) {
-                        Text("Delete Cloud Data")
+                        Text(stringResource(R.string.action_delete_cloud_data))
                     }
                 }
             }

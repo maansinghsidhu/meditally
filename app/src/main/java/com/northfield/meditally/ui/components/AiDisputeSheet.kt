@@ -120,8 +120,7 @@ fun AiDisputeSheet(
                 )
 
                 Text(
-                    text = "Privacy notice: Tapping Analyze transmits claim lines, notes, and any captured " +
-                        "bill frame to Google Gemini 2.5 Flash solely to generate this explanation and draft.",
+                    text = stringResource(R.string.ai_privacy_notice),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
