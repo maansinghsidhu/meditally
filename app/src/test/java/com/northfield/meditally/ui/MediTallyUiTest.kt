@@ -1,12 +1,12 @@
 package com.northfield.meditally.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -17,8 +17,10 @@ import com.northfield.meditally.MainActivity
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w412dp-h915dp-xxhdpi")
 class MediTallyUiTest {
 
     @get:Rule
@@ -51,16 +53,22 @@ class MediTallyUiTest {
         composeRule.onNodeWithTag("nav_vault").performClick()
         composeRule.onNodeWithTag("btn_open_paywall").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
-            composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("paywall_tier_banner").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_pro_preview").assertIsDisplayed()
+        composeRule.onNodeWithTag("switch_pro_preview").performClick()
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Current Tier: MediTally Pro (QA Preview)")
+            composeRule.onAllNodesWithText("MediTally Pro (QA Preview)", substring = true)
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        composeRule.onNodeWithText("Current Tier: MediTally Pro (QA Preview)")
-            .performScrollTo()
-            .assertIsDisplayed()
+        composeRule.onNodeWithTag("paywall_tier_banner").performScrollTo()
+        composeRule.onNodeWithTag("paywall_tier_banner").assertTextContains("MediTally Pro (QA Preview)")
+        composeRule.onNodeWithTag("btn_paywall_done").performScrollTo().performClick()
+        composeRule.waitForIdle()
     }
 }

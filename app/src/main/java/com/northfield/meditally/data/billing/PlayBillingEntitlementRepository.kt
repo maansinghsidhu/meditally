@@ -14,6 +14,7 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.northfield.meditally.data.prefs.AppPreferencesStore
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -38,9 +39,16 @@ class PlayBillingEntitlementRepository(
     override val state: StateFlow<EntitlementState> = _state.asStateFlow()
 
     private val productDetailsMap = mutableMapOf<String, ProductDetails>()
+    @Volatile
     private var cachedPlayPro = false
+
+    @Volatile
     private var cachedPreviewPro = false
+
+    @Volatile
     private var hasPending = false
+
+    private val previewExplicitlyToggled = AtomicBoolean(false)
 
     private val purchasesUpdatedListener = PurchasesUpdatedListener { result, purchases ->
         when (result.responseCode) {
@@ -73,7 +81,9 @@ class PlayBillingEntitlementRepository(
     init {
         scope.launch {
             preferencesStore.preferencesFlow.collect { prefs ->
-                cachedPreviewPro = prefs.proPreviewEnabled
+                if (!previewExplicitlyToggled.get()) {
+                    cachedPreviewPro = prefs.proPreviewEnabled
+                }
                 if (!cachedPlayPro && prefs.playEntitlementCachedPro) {
                     cachedPlayPro = true
                 }
@@ -125,6 +135,7 @@ class PlayBillingEntitlementRepository(
     }
 
     override suspend fun setProPreviewEnabled(enabled: Boolean) {
+        previewExplicitlyToggled.set(true)
         cachedPreviewPro = enabled
         publishStatus(
             banner = if (enabled) {

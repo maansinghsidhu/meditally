@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -19,12 +20,14 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.northfield.meditally.R
 import com.northfield.meditally.data.billing.EntitlementState
@@ -51,10 +54,25 @@ fun PaywallSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.paywall_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.paywall_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("btn_paywall_done"),
+                ) {
+                    Text(stringResource(R.string.action_done))
+                }
+            }
             Text(
                 text = stringResource(R.string.paywall_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
@@ -70,7 +88,9 @@ fun PaywallSheet(
                     text = "Current Tier: ${entitlement.activePlanLabel}",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(12.dp),
+                    modifier = Modifier
+                        .padding(12.dp)
+                        .testTag("paywall_tier_banner"),
                 )
             }
 
@@ -163,6 +183,13 @@ fun PaywallSheet(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .toggleable(
+                            value = entitlement.isPreviewEnabled,
+                            role = Role.Switch,
+                            onValueChange = onToggleProPreview,
+                        )
+                        .testTag("switch_pro_preview")
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
@@ -180,8 +207,7 @@ fun PaywallSheet(
                     }
                     Switch(
                         checked = entitlement.isPreviewEnabled,
-                        onCheckedChange = onToggleProPreview,
-                        modifier = Modifier.testTag("switch_pro_preview"),
+                        onCheckedChange = null,
                     )
                 }
             }
