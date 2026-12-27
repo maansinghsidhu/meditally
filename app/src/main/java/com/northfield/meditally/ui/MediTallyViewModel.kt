@@ -43,6 +43,12 @@ import java.io.File
 import java.time.LocalDate
 import java.util.UUID
 
+enum class MediTallyDeckTab(val tag: String) {
+    AUDIT("nav_audit"),
+    CROSSWALK("nav_crosswalk"),
+    VAULT("nav_vault"),
+}
+
 sealed interface MediTallyUiEvent {
     data class ShowMessage(val message: String) : MediTallyUiEvent
     data class ShareText(val subject: String, val text: String) : MediTallyUiEvent

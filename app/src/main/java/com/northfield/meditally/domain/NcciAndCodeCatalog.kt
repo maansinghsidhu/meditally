@@ -25,7 +25,8 @@ object NcciAndCodeCatalog {
         NcciRule(
             primaryCode = "80053",
             componentCode = "80048",
-            rationale = "Comprehensive Metabolic Panel (80053) already includes every analyte in Basic Metabolic Panel (80048).",
+            rationale = "Comprehensive Metabolic Panel (80053) already includes all Basic Metabolic " +
+                "Panel (80048) analytes.",
         ),
         NcciRule(
             primaryCode = "80053",
@@ -80,7 +81,8 @@ object NcciAndCodeCatalog {
         NcciRule(
             primaryCode = "D4341",
             componentCode = "D1110",
-            rationale = "Periodontal scaling & root planing (D4341) should not be billed alongside routine cleaning (D1110) on the same date.",
+            rationale = "Periodontal scaling & root planing (D4341) should not be billed alongside " +
+                "routine cleaning (D1110) on the same date.",
         ),
     )
 
@@ -133,7 +135,8 @@ object NcciAndCodeCatalog {
             plainEnglish = "Standard follow-up appointment with a doctor or nurse practitioner.",
             typicalAllowedMinCents = 8500,
             typicalAllowedMaxCents = 16500,
-            commonErrorTip = "Preventive annual physicals should not also bill 99213 unless separate acute issue addressed.",
+            commonErrorTip = "Preventive annual physicals should not also bill 99213 unless a separate " +
+                "acute issue was addressed.",
         ),
         MedicalCodeEntry(
             code = "99214",

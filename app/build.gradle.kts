@@ -12,12 +12,13 @@ if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
 
-val keystoreProperties = Properties().apply {
-    val file = rootProject.file("keystore.properties")
-    if (file.exists()) {
-        file.inputStream().use { load(it) }
+val keystoreProperties =
+    Properties().apply {
+        val file = rootProject.file("keystore.properties")
+        if (file.exists()) {
+            file.inputStream().use { load(it) }
+        }
     }
-}
 
 android {
     namespace = "com.northfield.meditally"
@@ -38,7 +39,11 @@ android {
         buildConfigField("String", "FIREBASE_PROJECT_ID", "\"fleet-02-maani\"")
         buildConfigField("String", "FIREBASE_TENANT_ID", "\"meditally-dfpmb\"")
         buildConfigField("String", "FIRESTORE_DATABASE_ID", "\"meditally\"")
-        buildConfigField("String", "PRIVACY_POLICY_URL", "\"https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#meditally\"")
+        buildConfigField(
+            "String",
+            "PRIVACY_POLICY_URL",
+            "\"https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#meditally\"",
+        )
     }
 
     signingConfigs {

@@ -77,7 +77,8 @@ object ReconciliationAuditEngine {
                     explanation = "Billed ${MoneyCents.format(item.billedCents)} - " +
                         "Adj ${MoneyCents.format(item.contractualAdjCents)} - " +
                         "Plan Paid ${MoneyCents.format(item.planPaidCents)} = " +
-                        "${MoneyCents.format(expected)}, but provider billed ${MoneyCents.format(item.patientRespCents)}.",
+                        "${MoneyCents.format(expected)}, but provider billed " +
+                        "${MoneyCents.format(item.patientRespCents)}.",
                     estimatedOverchargeCents = overcharge,
                     expectedPatientCents = expected,
                     reportedPatientCents = item.patientRespCents,

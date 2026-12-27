@@ -57,12 +57,6 @@ import com.northfield.meditally.ui.screens.CodeCrosswalkScreen
 import com.northfield.meditally.ui.screens.DisputeVaultScreen
 import com.northfield.meditally.ui.theme.MediTallyTheme
 
-enum class MediTallyDeckTab(val tag: String) {
-    AUDIT("nav_audit"),
-    CROSSWALK("nav_crosswalk"),
-    VAULT("nav_vault"),
-}
-
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun MediTallyApp(
@@ -77,6 +71,89 @@ fun MediTallyApp(
     var prefillAddCode by remember { mutableStateOf("") }
     var showNewClaimDialog by remember { mutableStateOf(false) }
 
+    MediTallyEventsEffect(viewModel = viewModel, snackbarHostState = snackbarHostState)
+
+    val isWideScreen = LocalConfiguration.current.screenWidthDp >= 680
+
+    MediTallyTheme(dynamicColor = state.preferences.dynamicColorEnabled) {
+        Scaffold(
+            modifier = Modifier
+                .fillMaxSize()
+                .semantics { testTagsAsResourceId = true },
+            contentWindowInsets = WindowInsets.safeDrawing,
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            topBar = {
+                MediTallyTopBar(
+                    isProUnlocked = state.entitlement.isProUnlocked,
+                    onTierClick = { viewModel.setPaywallVisible(true) },
+                )
+            },
+            bottomBar = {
+                if (!isWideScreen) {
+                    NavigationBar {
+                        DeckNavDestinations(
+                            currentTab = currentTab,
+                            onSelect = { currentTab = it },
+                            isRail = false,
+                        )
+                    }
+                }
+            },
+        ) { innerPadding ->
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+            ) {
+                if (isWideScreen) {
+                    NavigationRail {
+                        DeckNavDestinations(
+                            currentTab = currentTab,
+                            onSelect = { currentTab = it },
+                            isRail = true,
+                        )
+                    }
+                }
+                Box(modifier = Modifier.weight(1f).fillMaxSize()) {
+                    MediTallyTabContent(
+                        currentTab = currentTab,
+                        state = state,
+                        viewModel = viewModel,
+                        onOpenNewClaim = { showNewClaimDialog = true },
+                        onOpenAddLine = { code ->
+                            prefillAddCode = code
+                            showAddLineDialog = true
+                        },
+                        onOpenPrivacy = {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL)),
+                                )
+                            }
+                        },
+                    )
+                }
+            }
+        }
+
+        MediTallyOverlays(
+            state = state,
+            viewModel = viewModel,
+            showAddLineDialog = showAddLineDialog,
+            prefillAddCode = prefillAddCode,
+            showNewClaimDialog = showNewClaimDialog,
+            onDismissAddLine = { showAddLineDialog = false },
+            onDismissNewClaim = { showNewClaimDialog = false },
+        )
+    }
+}
+
+@Composable
+private fun MediTallyEventsEffect(
+    viewModel: MediTallyViewModel,
+    snackbarHostState: SnackbarHostState,
+) {
+    val context = LocalContext.current
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
@@ -112,197 +189,172 @@ fun MediTallyApp(
             }
         }
     }
+}
 
-    val isWideScreen = LocalConfiguration.current.screenWidthDp >= 680
-
-    MediTallyTheme(dynamicColor = state.preferences.dynamicColorEnabled) {
-        Scaffold(
-            modifier = Modifier
-                .fillMaxSize()
-                .semantics { testTagsAsResourceId = true },
-            contentWindowInsets = WindowInsets.safeDrawing,
-            snackbarHost = { SnackbarHost(snackbarHostState) },
-            topBar = {
-                CenterAlignedTopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.app_name),
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    },
-                    actions = {
-                        Surface(
-                            shape = MaterialTheme.shapes.small,
-                            color = if (state.entitlement.isProUnlocked) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.secondaryContainer
-                            },
-                            modifier = Modifier.padding(end = 8.dp),
-                        ) {
-                            TextButton(
-                                onClick = { viewModel.setPaywallVisible(true) },
-                                modifier = Modifier.testTag("btn_header_tier"),
-                            ) {
-                                Text(
-                                    text = if (state.entitlement.isProUnlocked) "PRO" else "FREE",
-                                    style = MaterialTheme.typography.labelLarge,
-                                )
-                            }
-                        }
-                    },
-                )
-            },
-            bottomBar = {
-                if (!isWideScreen) {
-                    NavigationBar {
-                        DeckNavDestinations(
-                            currentTab = currentTab,
-                            onSelect = { currentTab = it },
-                            isRail = false,
-                        )
-                    }
-                }
-            },
-        ) { innerPadding ->
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MediTallyTopBar(
+    isProUnlocked: Boolean,
+    onTierClick: () -> Unit,
+) {
+    CenterAlignedTopAppBar(
+        title = {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleLarge,
+            )
+        },
+        actions = {
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = if (isProUnlocked) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.secondaryContainer
+                },
+                modifier = Modifier.padding(end = 8.dp),
             ) {
-                if (isWideScreen) {
-                    NavigationRail {
-                        DeckNavDestinations(
-                            currentTab = currentTab,
-                            onSelect = { currentTab = it },
-                            isRail = true,
-                        )
-                    }
-                }
-                Box(modifier = Modifier.weight(1f).fillMaxSize()) {
-                    when (currentTab) {
-                        MediTallyDeckTab.AUDIT -> AuditDeckScreen(
-                            claims = state.claims,
-                            activeClaim = state.activeClaim,
-                            lineItems = state.activeLineItems,
-                            summary = state.activeSummary,
-                            onSelectClaim = viewModel::selectClaim,
-                            onNewClaimClick = { showNewClaimDialog = true },
-                            onAddLineItemClick = {
-                                prefillAddCode = ""
-                                showAddLineDialog = true
-                            },
-                            onScanBillClick = { viewModel.setScannerSheetVisible(true) },
-                            onExportCsvClick = viewModel::exportActiveClaimCsv,
-                            onOpenAiDisputeClick = { viewModel.setAiSheetVisible(true) },
-                            onToggleFlagLineItem = viewModel::toggleLineItemFlag,
-                            onDeleteLineItem = viewModel::deleteLineItem,
-                        )
-                        MediTallyDeckTab.CROSSWALK -> CodeCrosswalkScreen(
-                            totalPatientPaidOrExpectedCents = state.totalYearPatientCents,
-                            annualDeductibleCents = state.preferences.annualDeductibleCents,
-                            annualOopMaxCents = state.preferences.annualOopMaxCents,
-                            isProUnlocked = state.entitlement.isProUnlocked,
-                            onAddCodeToActiveClaim = { code ->
-                                prefillAddCode = code
-                                showAddLineDialog = true
-                            },
-                            onOpenPaywall = { viewModel.setPaywallVisible(true) },
-                        )
-                        MediTallyDeckTab.VAULT -> DisputeVaultScreen(
-                            claims = state.claims,
-                            summariesByClaimId = state.summariesByClaimId,
-                            activeClaim = state.activeClaim,
-                            entitlement = state.entitlement,
-                            dynamicColorEnabled = state.preferences.dynamicColorEnabled,
-                            syncedUserEmail = state.preferences.syncedUserEmail,
-                            isFirebaseConfigured = state.isFirebaseConfigured,
-                            onOpenPaywall = { viewModel.setPaywallVisible(true) },
-                            onSchedule30DayReminder = viewModel::schedule30DayReminder,
-                            onSendTestNotification = viewModel::sendTestFollowUpNotification,
-                            onExportDisputePdf = { viewModel.exportDisputePdfPacket(it) },
-                            onExportJsonBackup = viewModel::exportJsonBackup,
-                            onImportJsonUri = viewModel::importJsonBackupUri,
-                            onGoogleSignIn = { viewModel.signInWithGoogle(context) },
-                            onSyncVaultNow = viewModel::syncCloudVaultNow,
-                            onSignOut = viewModel::signOutCloud,
-                            onToggleDynamicColor = viewModel::toggleDynamicColor,
-                            onDeleteClaim = viewModel::deleteClaim,
-                            onOpenPrivacyPolicy = {
-                                runCatching {
-                                    context.startActivity(
-                                        Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL)),
-                                    )
-                                }
-                            },
-                        )
-                    }
+                TextButton(
+                    onClick = onTierClick,
+                    modifier = Modifier.testTag("btn_header_tier"),
+                ) {
+                    Text(
+                        text = if (isProUnlocked) "PRO" else "FREE",
+                        style = MaterialTheme.typography.labelLarge,
+                    )
                 }
             }
-        }
+        },
+    )
+}
 
-        if (showAddLineDialog && state.activeClaim != null) {
-            AddLineItemDialog(
-                claimId = state.activeClaim!!.id,
-                prefillCode = prefillAddCode,
-                onDismiss = { showAddLineDialog = false },
-                onSave = { item ->
-                    viewModel.saveLineItem(item)
-                    showAddLineDialog = false
-                },
-            )
-        }
+@Composable
+private fun MediTallyTabContent(
+    currentTab: MediTallyDeckTab,
+    state: MediTallyUiState,
+    viewModel: MediTallyViewModel,
+    onOpenNewClaim: () -> Unit,
+    onOpenAddLine: (String) -> Unit,
+    onOpenPrivacy: () -> Unit,
+) {
+    val context = LocalContext.current
+    when (currentTab) {
+        MediTallyDeckTab.AUDIT -> AuditDeckScreen(
+            claims = state.claims,
+            activeClaim = state.activeClaim,
+            lineItems = state.activeLineItems,
+            summary = state.activeSummary,
+            onSelectClaim = viewModel::selectClaim,
+            onNewClaimClick = onOpenNewClaim,
+            onAddLineItemClick = { onOpenAddLine("") },
+            onScanBillClick = { viewModel.setScannerSheetVisible(true) },
+            onExportCsvClick = viewModel::exportActiveClaimCsv,
+            onOpenAiDisputeClick = { viewModel.setAiSheetVisible(true) },
+            onToggleFlagLineItem = viewModel::toggleLineItemFlag,
+            onDeleteLineItem = viewModel::deleteLineItem,
+        )
+        MediTallyDeckTab.CROSSWALK -> CodeCrosswalkScreen(
+            totalPatientPaidOrExpectedCents = state.totalYearPatientCents,
+            annualDeductibleCents = state.preferences.annualDeductibleCents,
+            annualOopMaxCents = state.preferences.annualOopMaxCents,
+            isProUnlocked = state.entitlement.isProUnlocked,
+            onAddCodeToActiveClaim = onOpenAddLine,
+            onOpenPaywall = { viewModel.setPaywallVisible(true) },
+        )
+        MediTallyDeckTab.VAULT -> DisputeVaultScreen(
+            claims = state.claims,
+            summariesByClaimId = state.summariesByClaimId,
+            activeClaim = state.activeClaim,
+            entitlement = state.entitlement,
+            dynamicColorEnabled = state.preferences.dynamicColorEnabled,
+            syncedUserEmail = state.preferences.syncedUserEmail,
+            isFirebaseConfigured = state.isFirebaseConfigured,
+            onOpenPaywall = { viewModel.setPaywallVisible(true) },
+            onSchedule30DayReminder = viewModel::schedule30DayReminder,
+            onSendTestNotification = viewModel::sendTestFollowUpNotification,
+            onExportDisputePdf = { viewModel.exportDisputePdfPacket(it) },
+            onExportJsonBackup = viewModel::exportJsonBackup,
+            onImportJsonUri = viewModel::importJsonBackupUri,
+            onGoogleSignIn = { viewModel.signInWithGoogle(context) },
+            onSyncVaultNow = viewModel::syncCloudVaultNow,
+            onSignOut = viewModel::signOutCloud,
+            onToggleDynamicColor = viewModel::toggleDynamicColor,
+            onDeleteClaim = viewModel::deleteClaim,
+            onOpenPrivacyPolicy = onOpenPrivacy,
+        )
+    }
+}
 
-        if (showNewClaimDialog) {
-            ClaimEditorDialog(
-                onDismiss = { showNewClaimDialog = false },
-                onCreate = { claim ->
-                    viewModel.createClaim(claim)
-                    showNewClaimDialog = false
-                },
-            )
-        }
+@Composable
+private fun MediTallyOverlays(
+    state: MediTallyUiState,
+    viewModel: MediTallyViewModel,
+    showAddLineDialog: Boolean,
+    prefillAddCode: String,
+    showNewClaimDialog: Boolean,
+    onDismissAddLine: () -> Unit,
+    onDismissNewClaim: () -> Unit,
+) {
+    val context = LocalContext.current
+    val activeClaim = state.activeClaim
 
-        if (state.showScannerSheet) {
-            BillScannerSheet(
-                initialOcrText = state.scannerOcrText,
-                isProcessing = state.isScannerBusy,
-                onImportUri = { uri -> viewModel.ingestPortalUri(uri, openScannerOnDone = true) },
-                onCaptureBitmapForOcr = viewModel::runOcrOnCapturedBitmap,
-                onConfirmCandidates = viewModel::confirmOcrCandidates,
-                onDismiss = { viewModel.setScannerSheetVisible(false) },
-            )
-        }
-
-        if (state.showAiSheet && state.activeClaim != null) {
-            AiDisputeSheet(
-                claimTitle = state.activeClaim!!.title,
-                isProUnlocked = state.entitlement.isProUnlocked,
-                isRunning = state.isAiRunning,
-                extraction = state.aiExtraction,
-                onOpenPaywall = {
-                    viewModel.setAiSheetVisible(false)
-                    viewModel.setPaywallVisible(true)
-                },
-                onRunExtraction = viewModel::runAiAuditExtraction,
-                onExportPdfPacket = { letter ->
-                    viewModel.exportDisputePdfPacket(state.activeClaim!!, letter)
-                },
-                onDismiss = { viewModel.setAiSheetVisible(false) },
-            )
-        }
-
-        if (state.showPaywallSheet) {
-            PaywallSheet(
-                entitlement = state.entitlement,
-                onPurchaseClick = { productId ->
-                    (context as? Activity)?.let { act -> viewModel.launchPurchase(act, productId) }
-                },
-                onRestoreClick = viewModel::restorePurchases,
-                onToggleProPreview = viewModel::toggleProPreview,
-                onDismiss = { viewModel.setPaywallVisible(false) },
-            )
-        }
+    if (showAddLineDialog && activeClaim != null) {
+        AddLineItemDialog(
+            claimId = activeClaim.id,
+            prefillCode = prefillAddCode,
+            onDismiss = onDismissAddLine,
+            onSave = { item ->
+                viewModel.saveLineItem(item)
+                onDismissAddLine()
+            },
+        )
+    }
+    if (showNewClaimDialog) {
+        ClaimEditorDialog(
+            onDismiss = onDismissNewClaim,
+            onCreate = { claim ->
+                viewModel.createClaim(claim)
+                onDismissNewClaim()
+            },
+        )
+    }
+    if (state.showScannerSheet) {
+        BillScannerSheet(
+            initialOcrText = state.scannerOcrText,
+            isProcessing = state.isScannerBusy,
+            onImportUri = { uri -> viewModel.ingestPortalUri(uri, openScannerOnDone = true) },
+            onCaptureBitmapForOcr = viewModel::runOcrOnCapturedBitmap,
+            onConfirmCandidates = viewModel::confirmOcrCandidates,
+            onDismiss = { viewModel.setScannerSheetVisible(false) },
+        )
+    }
+    if (state.showAiSheet && activeClaim != null) {
+        AiDisputeSheet(
+            claimTitle = activeClaim.title,
+            isProUnlocked = state.entitlement.isProUnlocked,
+            isRunning = state.isAiRunning,
+            extraction = state.aiExtraction,
+            onOpenPaywall = {
+                viewModel.setAiSheetVisible(false)
+                viewModel.setPaywallVisible(true)
+            },
+            onRunExtraction = viewModel::runAiAuditExtraction,
+            onExportPdfPacket = { letter ->
+                viewModel.exportDisputePdfPacket(activeClaim, letter)
+            },
+            onDismiss = { viewModel.setAiSheetVisible(false) },
+        )
+    }
+    if (state.showPaywallSheet) {
+        PaywallSheet(
+            entitlement = state.entitlement,
+            onPurchaseClick = { productId ->
+                (context as? Activity)?.let { act -> viewModel.launchPurchase(act, productId) }
+            },
+            onRestoreClick = viewModel::restorePurchases,
+            onToggleProPreview = viewModel::toggleProPreview,
+            onDismiss = { viewModel.setPaywallVisible(false) },
+        )
     }
 }
 

@@ -46,10 +46,11 @@ class MediTallyGlanceWidget : GlanceAppWidget() {
                 } else {
                     val items = dao.getLineItemsForClaimOnce(first.id).map { it.toDomain() }
                     val summary = ReconciliationAuditEngine.auditClaim(first, items)
+                    val expectedText = MoneyCents.format(summary.totalExpectedPatientCents)
                     WidgetSnapshot(
                         claimTitle = first.title,
                         overchargeFormatted = MoneyCents.format(summary.detectedOverchargeCents),
-                        subtitle = "${summary.findings.size} alerts • Expected ${MoneyCents.format(summary.totalExpectedPatientCents)}",
+                        subtitle = "${summary.findings.size} alerts • Expected $expectedText",
                     )
                 }
             }.getOrElse {

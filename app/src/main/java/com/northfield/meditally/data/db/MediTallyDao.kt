@@ -60,7 +60,10 @@ interface MediTallyDao {
     @Query("UPDATE line_items SET isFlaggedByUser = :flagged WHERE id = :lineItemId")
     suspend fun setLineItemFlagged(lineItemId: String, flagged: Boolean)
 
-    @Query("UPDATE claims SET disputeStatus = :status, followUpDueEpochDay = :dueEpochDay, updatedAtMillis = :nowMillis WHERE id = :claimId")
+    @Query(
+        "UPDATE claims SET disputeStatus = :status, followUpDueEpochDay = :dueEpochDay, " +
+            "updatedAtMillis = :nowMillis WHERE id = :claimId",
+    )
     suspend fun updateClaimDisputeState(
         claimId: String,
         status: String,

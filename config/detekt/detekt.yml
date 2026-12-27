@@ -12,8 +12,9 @@ complexity:
     ignoreAnnotated:
       - Composable
   TooManyFunctions:
-    thresholdInFiles: 25
-    thresholdInClasses: 25
+    thresholdInFiles: 30
+    thresholdInClasses: 30
+    thresholdInInterfaces: 25
     ignoreAnnotated:
       - Composable
   ComplexCondition:

@@ -31,44 +31,44 @@ object OcrBillParser {
         rawText: String,
         fallbackDateIso: String = LocalDate.now().toString(),
     ): List<ParsedBillCandidate> {
-        val bounded = rawText.take(MAX_INPUT_CHARS)
-        val results = mutableListOf<ParsedBillCandidate>()
+        return rawText
+            .take(MAX_INPUT_CHARS)
+            .lineSequence()
+            .mapNotNull { parseCandidateLine(it.trim(), fallbackDateIso) }
+            .take(MAX_CANDIDATES)
+            .toList()
+    }
 
-        for (rawLine in bounded.lineSequence()) {
-            if (results.size >= MAX_CANDIDATES) break
-            val line = rawLine.trim()
-            if (line.length < 6) continue
+    private fun parseCandidateLine(line: String, fallbackDateIso: String): ParsedBillCandidate? {
+        if (line.length < 6) return null
+        val codeMatch = cptOrCdtRegex.find(line) ?: return null
+        val code = codeMatch.value.uppercase()
+        if (isLikelyZipOrPhone(line, code)) return null
 
-            val codeMatch = cptOrCdtRegex.find(line) ?: continue
-            val code = codeMatch.value.uppercase()
-            if (isLikelyZipOrPhone(line, code)) continue
+        val amounts = moneyRegex.findAll(line)
+            .mapNotNull { MoneyCents.parseToCentsOrNull(it.groupValues[1]) }
+            .toList()
+        if (amounts.isEmpty()) return null
 
-            val amounts = moneyRegex.findAll(line)
-                .mapNotNull { MoneyCents.parseToCentsOrNull(it.groupValues[1]) }
-                .toList()
-            if (amounts.isEmpty()) continue
-
-            val billed = amounts.first()
-            val patient = if (amounts.size >= 2) amounts.last() else billed
-            val dateIso = parseDateIso(line) ?: fallbackDateIso
-            val knownEntry = NcciAndCodeCatalog.findByCode(code)
-            val system = when {
-                code.startsWith("D") -> CodeSystem.CDT
-                code.first().isLetter() -> CodeSystem.HCPCS
-                else -> CodeSystem.CPT
-            }
-            val cleanedDesc = knownEntry?.title ?: extractDescriptionSegment(line, codeMatch.range.last + 1)
-
-            results += ParsedBillCandidate(
-                code = code,
-                codeSystem = system,
-                description = cleanedDesc.ifBlank { "$system Procedure $code" },
-                serviceDateIso = dateIso,
-                billedCents = billed,
-                patientRespCents = patient,
-            )
+        val billed = amounts.first()
+        val patient = if (amounts.size >= 2) amounts.last() else billed
+        val dateIso = parseDateIso(line) ?: fallbackDateIso
+        val knownEntry = NcciAndCodeCatalog.findByCode(code)
+        val system = when {
+            code.startsWith("D") -> CodeSystem.CDT
+            code.first().isLetter() -> CodeSystem.HCPCS
+            else -> CodeSystem.CPT
         }
-        return results
+        val cleanedDesc = knownEntry?.title ?: extractDescriptionSegment(line, codeMatch.range.last + 1)
+
+        return ParsedBillCandidate(
+            code = code,
+            codeSystem = system,
+            description = cleanedDesc.ifBlank { "$system Procedure $code" },
+            serviceDateIso = dateIso,
+            billedCents = billed,
+            patientRespCents = patient,
+        )
     }
 
     /** Converts extracted OCR candidates into ready-to-save [BillingLineItem]s. */
@@ -91,15 +91,19 @@ object OcrBillParser {
     }
 
     private fun parseDateIso(line: String): String? {
-        isoDateRegex.find(line)?.let { return it.groupValues[1] }
-        usDateRegex.find(line)?.let { m ->
-            val month = m.groupValues[1].toIntOrNull()?.coerceIn(1, 12) ?: return null
-            val day = m.groupValues[2].toIntOrNull()?.coerceIn(1, 31) ?: return null
-            val yrRaw = m.groupValues[3].toIntOrNull() ?: return null
-            val year = if (yrRaw < 100) 2000 + yrRaw else yrRaw
-            return "%04d-%02d-%02d".format(year, month, day)
+        val iso = isoDateRegex.find(line)?.groupValues?.get(1)
+        val us = usDateRegex.find(line)?.let { m ->
+            val month = m.groupValues[1].toIntOrNull()?.coerceIn(1, 12)
+            val day = m.groupValues[2].toIntOrNull()?.coerceIn(1, 31)
+            val yrRaw = m.groupValues[3].toIntOrNull()
+            if (month != null && day != null && yrRaw != null) {
+                val year = if (yrRaw < 100) 2000 + yrRaw else yrRaw
+                "%04d-%02d-%02d".format(year, month, day)
+            } else {
+                null
+            }
         }
-        return null
+        return iso ?: us
     }
 
     private fun extractDescriptionSegment(line: String, startIndex: Int): String {

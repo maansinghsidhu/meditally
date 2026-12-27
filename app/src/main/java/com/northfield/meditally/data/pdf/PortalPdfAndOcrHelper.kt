@@ -72,22 +72,28 @@ class PortalPdfAndOcrHelper(private val context: Context) {
 
     private fun copyUriBounded(uri: Uri, targetName: String): File {
         val outFile = File(context.cacheDir, targetName)
-        context.contentResolver.openInputStream(uri)?.use { input ->
-            FileOutputStream(outFile).use { output ->
-                val buffer = ByteArray(8192)
-                var total = 0L
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read <= 0) break
-                    total += read
-                    require(total <= MAX_PORTAL_FILE_BYTES) {
-                        "File exceeds 15 MB portal import limit."
-                    }
-                    output.write(buffer, 0, read)
-                }
-            }
-        } ?: error("Unable to open selected document.")
+        val input = context.contentResolver.openInputStream(uri)
+            ?: error("Unable to open selected document.")
+        input.use { stream ->
+            streamToFileBounded(stream, outFile)
+        }
         return outFile
+    }
+
+    private fun streamToFileBounded(input: java.io.InputStream, outFile: File) {
+        FileOutputStream(outFile).use { output ->
+            val buffer = ByteArray(8192)
+            var total = 0L
+            var read = input.read(buffer)
+            while (read > 0) {
+                total += read
+                require(total <= MAX_PORTAL_FILE_BYTES) {
+                    "File exceeds 15 MB portal import limit."
+                }
+                output.write(buffer, 0, read)
+                read = input.read(buffer)
+            }
+        }
     }
 
     private fun renderFirstPdfPage(pdfFile: File): Bitmap? {
