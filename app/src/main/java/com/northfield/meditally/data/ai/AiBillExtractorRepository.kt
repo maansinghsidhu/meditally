@@ -166,7 +166,7 @@ class AiBillExtractorRepository(private val context: Context) {
             $itemLines
             Additional EOB/Bill Text: ${eobTextSnippet.take(4000)}
             Include clear No Surprises Act or NCCI bundling citations in disputeLetterDraft when applicable.
-        """.trimIndent()
+            """.trimIndent()
     }
 
     private fun buildDisputeLetter(
@@ -211,7 +211,7 @@ class AiBillExtractorRepository(private val context: Context) {
 
             Sincerely,
             ${claim.memberName}
-        """.trimIndent()
+            """.trimIndent()
     }
 
     private fun scaleDownForInference(bitmap: Bitmap): Bitmap {
