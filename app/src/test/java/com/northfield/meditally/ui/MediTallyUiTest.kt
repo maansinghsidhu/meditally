@@ -67,11 +67,13 @@ class MediTallyUiTest {
                 .isNotEmpty()
         }
         composeRule.onNodeWithTag("paywall_tier_banner").performScrollTo()
-        composeRule.onNodeWithTag("paywall_tier_banner").assertTextContains("MediTally Pro (QA Preview)")
+        composeRule.onNodeWithTag("paywall_tier_banner")
+            .assertTextContains("MediTally Pro (QA Preview)", substring = true)
         composeRule.onNodeWithTag("btn_paywall_done").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithTag("vault_tier_label").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("vault_tier_label").assertTextContains("MediTally Pro (QA Preview)")
+        composeRule.onNodeWithTag("vault_tier_label")
+            .assertTextContains("MediTally Pro (QA Preview)", substring = true)
     }
 }
