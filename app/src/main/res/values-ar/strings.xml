@@ -64,7 +64,7 @@
     <string name="action_restore_purchases">Restore Purchases</string>
     <string name="paywall_qa_preview_title">QA / Offline Pro Preview</string>
     <string name="paywall_qa_preview_subtitle">Preview Pro AI extraction and PDF packets locally when offline.</string>
-    <string name="vault_pro_summary">All core offline arithmetic checks, duplicate CPT detection, and NCCI crosswalk lookup are 100% free forever.</string>
+    <string name="vault_pro_summary">All core offline arithmetic checks, duplicate CPT detection, and NCCI crosswalk lookup are always free forever.</string>
     <string name="action_manage_pro">Manage Pro Tier</string>
     <string name="action_upgrade_pro">Upgrade to Pro</string>
     <string name="dispute_reminders_title">30-Day Dispute Window Reminders</string>

@@ -41,7 +41,9 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 import java.time.LocalDate
 import java.util.UUID
 
@@ -423,11 +425,7 @@ class MediTallyViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val raw = runCatching {
                 appContext.contentResolver.openInputStream(uri)?.use { stream ->
-                    val bytes = stream.readNBytes(CsvAndJsonCodec.MAX_IMPORT_BYTES + 1)
-                    if (bytes.size > CsvAndJsonCodec.MAX_IMPORT_BYTES) {
-                        error("Archive exceeds 256 KB limit.")
-                    }
-                    bytes.toString(Charsets.UTF_8)
+                    readBoundedUtf8(stream, CsvAndJsonCodec.MAX_IMPORT_BYTES)
                 } ?: error("Cannot read selected file.")
             }.getOrElse { err ->
                 _events.emit(MediTallyUiEvent.ShowMessage(err.message ?: "Import failed."))
@@ -445,6 +443,22 @@ class MediTallyViewModel(
                 _events.emit(MediTallyUiEvent.ShowMessage(err.message ?: "Invalid backup archive."))
             }
         }
+    }
+
+    private fun readBoundedUtf8(stream: InputStream, maxBytes: Int): String {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        var total = 0
+        while (true) {
+            val read = stream.read(buffer)
+            if (read == -1) break
+            total += read
+            if (total > maxBytes) {
+                error("Archive exceeds 256 KB limit.")
+            }
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray().toString(Charsets.UTF_8)
     }
 
     private data class SheetLocalState(

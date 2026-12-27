@@ -1,9 +1,12 @@
 package com.northfield.meditally.data.sync
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
@@ -56,6 +59,7 @@ class CloudVaultSyncRepository(
                 message = "Cloud sync is in local offline mode (Firebase config not bundled in this build).",
             )
         }
+        @SuppressLint("DiscouragedApi")
         val webClientIdRes = context.resources.getIdentifier(
             "default_web_client_id",
             "string",
@@ -69,32 +73,44 @@ class CloudVaultSyncRepository(
         }
         val serverClientId = context.getString(webClientIdRes)
         return@withContext runCatching {
-            val googleIdOption = GetGoogleIdOption.Builder()
-                .setFilterByAuthorizedAccounts(false)
-                .setServerClientId(serverClientId)
-                .build()
-            val request = GetCredentialRequest.Builder()
-                .addCredentialOption(googleIdOption)
-                .build()
-            val credentialManager = CredentialManager.create(activityContext)
-            val result = credentialManager.getCredential(activityContext, request)
-            val cred = result.credential
-            require(
-                cred is CustomCredential &&
-                    cred.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL,
-            ) { "Unsupported credential type returned." }
+            try {
+                val googleIdOption = GetGoogleIdOption.Builder()
+                    .setFilterByAuthorizedAccounts(false)
+                    .setServerClientId(serverClientId)
+                    .build()
+                val request = GetCredentialRequest.Builder()
+                    .addCredentialOption(googleIdOption)
+                    .build()
+                val credentialManager = CredentialManager.create(activityContext)
+                val result = credentialManager.getCredential(activityContext, request)
+                val cred = result.credential
+                require(
+                    cred is CustomCredential &&
+                        cred.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL,
+                ) { "Unsupported credential type returned." }
 
-            val googleCred = GoogleIdTokenCredential.createFrom(cred.data)
-            val auth = tenantAuth() ?: error("FirebaseAuth unavailable")
-            val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val authResult = auth.signInWithCredential(firebaseCred).await()
-            val email = authResult.user?.email.orEmpty()
-            preferencesStore.setSyncAccount(email, System.currentTimeMillis())
-            CloudSyncResult(
-                success = true,
-                message = "Signed in to MediTally Family Vault as $email",
-                userEmail = email,
-            )
+                val googleCred = GoogleIdTokenCredential.createFrom(cred.data)
+                val auth = tenantAuth() ?: error("FirebaseAuth unavailable")
+                val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
+                val authResult = auth.signInWithCredential(firebaseCred).await()
+                val email = authResult.user?.email.orEmpty()
+                preferencesStore.setSyncAccount(email, System.currentTimeMillis())
+                CloudSyncResult(
+                    success = true,
+                    message = "Signed in to MediTally Family Vault as $email",
+                    userEmail = email,
+                )
+            } catch (_: NoCredentialException) {
+                CloudSyncResult(
+                    success = false,
+                    message = "No Google account available on this device for cloud sign-in.",
+                )
+            } catch (err: GetCredentialException) {
+                CloudSyncResult(
+                    success = false,
+                    message = "Sign-in canceled or unavailable: ${err.localizedMessage ?: "Credential error"}",
+                )
+            }
         }.getOrElse { err ->
             CloudSyncResult(
                 success = false,
