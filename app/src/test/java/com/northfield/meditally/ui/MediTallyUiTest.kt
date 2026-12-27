@@ -1,5 +1,6 @@
 package com.northfield.meditally.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -57,10 +59,8 @@ class MediTallyUiTest {
         }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo()
-        composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_pro_preview").assertIsDisplayed()
-        composeRule.onNodeWithTag("switch_pro_preview").performClick()
-        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_pro_preview").performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("MediTally Pro (QA Preview)", substring = true)
                 .fetchSemanticsNodes()
@@ -68,7 +68,10 @@ class MediTallyUiTest {
         }
         composeRule.onNodeWithTag("paywall_tier_banner").performScrollTo()
         composeRule.onNodeWithTag("paywall_tier_banner").assertTextContains("MediTally Pro (QA Preview)")
-        composeRule.onNodeWithTag("btn_paywall_done").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_paywall_done").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitUntil(timeoutMillis = 3_000) {
+            composeRule.onAllNodesWithTag("vault_tier_label").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("vault_tier_label").assertTextContains("MediTally Pro (QA Preview)")
     }
 }

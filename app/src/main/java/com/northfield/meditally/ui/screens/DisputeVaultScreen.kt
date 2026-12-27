@@ -214,6 +214,7 @@ private fun ProStatusVaultCard(
                 text = entitlement.activePlanLabel,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.testTag("vault_tier_label"),
             )
             Text(
                 text = stringResource(R.string.vault_pro_summary),
