@@ -26,7 +26,7 @@ class DisputePdfGenerator(private val context: Context) {
         runCatching {
             val outDir = File(context.cacheDir, "disputes").apply { mkdirs() }
             val safeClaimNum = claim.claimNumber.replace(Regex("[^A-Za-z0-9_-]"), "_")
-            val outFile = File(outDir, "MediTally_Dispute_${safeClaimNum}.pdf")
+            val outFile = File(outDir, "MediTally_Dispute_$safeClaimNum.pdf")
 
             val document = PdfDocument()
             val pageInfo = PdfDocument.PageInfo.Builder(612, 792, 1).create()

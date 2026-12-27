@@ -276,7 +276,9 @@ class PlayBillingEntitlementRepository(
             } else {
                 details.oneTimePurchaseOfferDetails?.formattedPrice
             }
-            if (livePrice.isNullOrBlank()) base else {
+            if (livePrice.isNullOrBlank()) {
+                base
+            } else {
                 base.copy(formattedPrice = livePrice, isAvailableFromPlay = true)
             }
         }

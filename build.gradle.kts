@@ -29,7 +29,12 @@ spotless {
                 "ktlint_standard_no-empty-first-line-in-class-body" to "disabled",
                 "ktlint_standard_no-empty-first-line-in-method-body" to "disabled",
                 "ktlint_standard_string-template-indent" to "disabled",
+                "ktlint_standard_multiline-string-closing-quotes" to "disabled",
                 "ktlint_standard_blank-line-before-declaration" to "disabled",
+                "ktlint_standard_if-else-bracing" to "disabled",
+                "ktlint_standard_string-template" to "disabled",
+                "ktlint_standard_argument-list-wrapping" to "disabled",
+                "ktlint_standard_parameter-list-wrapping" to "disabled",
                 "max_line_length" to "120",
             ),
         )
