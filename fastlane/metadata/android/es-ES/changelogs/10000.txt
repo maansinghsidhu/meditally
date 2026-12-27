@@ -1,0 +1,1 @@
+Initial public release of MediTally Pro. Offline-first medical bill & EOB auditing, duplicate CPT code detector, NCCI unbundling check, and Gemini-powered AI dispute letters.
