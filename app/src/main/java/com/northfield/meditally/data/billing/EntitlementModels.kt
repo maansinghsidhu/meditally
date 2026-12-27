@@ -76,8 +76,12 @@ data class EntitlementState(
 /** Repository contract for Play Billing v8 entitlements and offline QA preview control. */
 interface EntitlementRepository {
     val state: StateFlow<EntitlementState>
+
     fun refreshPurchases()
+
     fun launchPurchase(activity: Activity, productId: String)
+
     fun restorePurchases()
+
     suspend fun setProPreviewEnabled(enabled: Boolean)
 }

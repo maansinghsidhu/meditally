@@ -13,7 +13,6 @@ import com.northfield.meditally.ui.MediTallyApp
 import com.northfield.meditally.ui.MediTallyViewModel
 
 class MainActivity : ComponentActivity() {
-
     private val viewModel: MediTallyViewModel by viewModels {
         MediTallyViewModel.Factory(applicationContext)
     }

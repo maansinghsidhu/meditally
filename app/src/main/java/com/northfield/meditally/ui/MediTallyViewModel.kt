@@ -11,10 +11,12 @@ import com.northfield.meditally.data.ai.AiAuditExtraction
 import com.northfield.meditally.data.ai.AiBillExtractorRepository
 import com.northfield.meditally.data.billing.EntitlementRepository
 import com.northfield.meditally.data.billing.EntitlementState
+import com.northfield.meditally.data.billing.PlayBillingEntitlementRepository
 import com.northfield.meditally.data.db.ClaimEntity
 import com.northfield.meditally.data.db.DisputePacketEntity
 import com.northfield.meditally.data.db.LineItemEntity
 import com.northfield.meditally.data.db.MediTallyDao
+import com.northfield.meditally.data.db.MediTallyDatabase
 import com.northfield.meditally.data.db.SeedClaimsFactory
 import com.northfield.meditally.data.pdf.DisputePdfGenerator
 import com.northfield.meditally.data.pdf.PortalPdfAndOcrHelper

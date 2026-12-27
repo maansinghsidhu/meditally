@@ -91,10 +91,9 @@ fun MediTallyApp(
             bottomBar = {
                 if (!isWideScreen) {
                     NavigationBar {
-                        DeckNavDestinations(
+                        DeckBarItems(
                             currentTab = currentTab,
                             onSelect = { currentTab = it },
-                            isRail = false,
                         )
                     }
                 }
@@ -107,10 +106,9 @@ fun MediTallyApp(
             ) {
                 if (isWideScreen) {
                     NavigationRail {
-                        DeckNavDestinations(
+                        DeckRailItems(
                             currentTab = currentTab,
                             onSelect = { currentTab = it },
-                            isRail = true,
                         )
                     }
                 }
@@ -358,35 +356,42 @@ private fun MediTallyOverlays(
     }
 }
 
+private fun deckNavEntries() = listOf(
+    Triple(MediTallyDeckTab.AUDIT, R.string.nav_audit, Icons.Outlined.ReceiptLong),
+    Triple(MediTallyDeckTab.CROSSWALK, R.string.nav_crosswalk, Icons.Outlined.MenuBook),
+    Triple(MediTallyDeckTab.VAULT, R.string.nav_vault, Icons.Outlined.AccountBalanceWallet),
+)
+
 @Composable
-private fun DeckNavDestinations(
+private fun androidx.compose.foundation.layout.RowScope.DeckBarItems(
     currentTab: MediTallyDeckTab,
     onSelect: (MediTallyDeckTab) -> Unit,
-    isRail: Boolean,
 ) {
-    val items = listOf(
-        Triple(MediTallyDeckTab.AUDIT, R.string.nav_audit, Icons.Outlined.ReceiptLong),
-        Triple(MediTallyDeckTab.CROSSWALK, R.string.nav_crosswalk, Icons.Outlined.MenuBook),
-        Triple(MediTallyDeckTab.VAULT, R.string.nav_vault, Icons.Outlined.AccountBalanceWallet),
-    )
-    items.forEach { (tab, labelRes, icon) ->
+    deckNavEntries().forEach { (tab, labelRes, icon) ->
         val label = stringResource(labelRes)
-        if (isRail) {
-            NavigationRailItem(
-                selected = currentTab == tab,
-                onClick = { onSelect(tab) },
-                icon = { Icon(icon, contentDescription = label) },
-                label = { Text(label) },
-                modifier = Modifier.testTag(tab.tag),
-            )
-        } else {
-            NavigationBarItem(
-                selected = currentTab == tab,
-                onClick = { onSelect(tab) },
-                icon = { Icon(icon, contentDescription = label) },
-                label = { Text(label) },
-                modifier = Modifier.testTag(tab.tag),
-            )
-        }
+        NavigationBarItem(
+            selected = currentTab == tab,
+            onClick = { onSelect(tab) },
+            icon = { Icon(icon, contentDescription = label) },
+            label = { Text(label) },
+            modifier = Modifier.testTag(tab.tag),
+        )
+    }
+}
+
+@Composable
+private fun DeckRailItems(
+    currentTab: MediTallyDeckTab,
+    onSelect: (MediTallyDeckTab) -> Unit,
+) {
+    deckNavEntries().forEach { (tab, labelRes, icon) ->
+        val label = stringResource(labelRes)
+        NavigationRailItem(
+            selected = currentTab == tab,
+            onClick = { onSelect(tab) },
+            icon = { Icon(icon, contentDescription = label) },
+            label = { Text(label) },
+            modifier = Modifier.testTag(tab.tag),
+        )
     }
 }

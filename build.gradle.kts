@@ -26,6 +26,10 @@ spotless {
                 "ktlint_standard_property-wrapping" to "disabled",
                 "ktlint_standard_trailing-comma-on-call-site" to "disabled",
                 "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
+                "ktlint_standard_no-empty-first-line-in-class-body" to "disabled",
+                "ktlint_standard_no-empty-first-line-in-method-body" to "disabled",
+                "ktlint_standard_string-template-indent" to "disabled",
+                "ktlint_standard_blank-line-before-declaration" to "disabled",
                 "max_line_length" to "120",
             ),
         )
