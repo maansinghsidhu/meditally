@@ -14,7 +14,6 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.northfield.meditally.data.prefs.AppPreferencesStore
-import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Google Play Billing Library v8.0.0 entitlement manager.
@@ -39,6 +39,7 @@ class PlayBillingEntitlementRepository(
     override val state: StateFlow<EntitlementState> = _state.asStateFlow()
 
     private val productDetailsMap = mutableMapOf<String, ProductDetails>()
+
     @Volatile
     private var cachedPlayPro = false
 
