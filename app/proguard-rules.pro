@@ -1,5 +1,5 @@
 # Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
+-keepattributes *Annotation*, InnerClasses, EnclosingMethod, Signature
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** {
     *** Companion;
@@ -31,6 +31,11 @@
     @com.google.firebase.firestore.PropertyName <methods>;
 }
 -keep class com.google.firebase.ai.** { *; }
+-keep enum com.northfield.meditally.** { *; }
+
+# ML Kit On-Device Text Recognition
+-dontwarn com.google.mlkit.**
+-keep class com.google.mlkit.vision.text.** { *; }
 
 # Glance Widgets
 -keep class com.northfield.meditally.widget.** { *; }

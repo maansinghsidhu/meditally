@@ -1,5 +1,8 @@
 package com.northfield.meditally.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.border
@@ -27,12 +30,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.northfield.meditally.R
 import com.northfield.meditally.data.billing.EntitlementState
 import com.northfield.meditally.domain.ClaimAuditSummary
@@ -41,7 +50,7 @@ import com.northfield.meditally.domain.MoneyCents
 import com.northfield.meditally.ui.theme.TabularMonoNumberStyle
 import java.time.LocalDate
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun DisputeVaultScreen(
     claims: List<MedicalClaim>,
@@ -60,12 +69,38 @@ fun DisputeVaultScreen(
     onGoogleSignIn: () -> Unit,
     onSyncVaultNow: () -> Unit,
     onSignOut: () -> Unit,
+    onDeleteCloudAccount: () -> Unit,
     onToggleDynamicColor: (Boolean) -> Unit,
     onDeleteClaim: (String) -> Unit,
     onOpenPrivacyPolicy: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var pendingDeleteClaim by remember { mutableStateOf<MedicalClaim?>(null) }
+    val context = LocalContext.current
+    var pendingDeleteClaimId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showDeleteCloudConfirm by rememberSaveable { mutableStateOf(false) }
+    var pendingNotificationAction by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val pendingDeleteClaim = claims.firstOrNull { it.id == pendingDeleteClaimId }
+
+    val notifPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            pendingNotificationAction?.invoke()
+        }
+        pendingNotificationAction = null
+    }
+
+    fun runWithNotificationPermission(block: () -> Unit) {
+        val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            block()
+        } else {
+            pendingNotificationAction = block
+            notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
 
     val jsonImportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
@@ -89,8 +124,12 @@ fun DisputeVaultScreen(
             item {
                 DisputeWindowCard(
                     claim = activeClaim,
-                    onSchedule30DayReminder = { onSchedule30DayReminder(activeClaim) },
-                    onSendTestNotification = { onSendTestNotification(activeClaim) },
+                    onSchedule30DayReminder = {
+                        runWithNotificationPermission { onSchedule30DayReminder(activeClaim) }
+                    },
+                    onSendTestNotification = {
+                        runWithNotificationPermission { onSendTestNotification(activeClaim) }
+                    },
                     onExportDisputePdf = { onExportDisputePdf(activeClaim) },
                 )
             }
@@ -103,6 +142,7 @@ fun DisputeVaultScreen(
                 onGoogleSignIn = onGoogleSignIn,
                 onSyncVaultNow = onSyncVaultNow,
                 onSignOut = onSignOut,
+                onRequestDeleteCloud = { showDeleteCloudConfirm = true },
             )
         }
 
@@ -153,7 +193,7 @@ fun DisputeVaultScreen(
                         }
                     }
                     OutlinedButton(
-                        onClick = { pendingDeleteClaim = claim },
+                        onClick = { pendingDeleteClaimId = claim.id },
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                     ) {
                         Text(stringResource(R.string.action_delete))
@@ -165,19 +205,21 @@ fun DisputeVaultScreen(
 
     pendingDeleteClaim?.let { target ->
         AlertDialog(
-            onDismissRequest = { pendingDeleteClaim = null },
+            onDismissRequest = { pendingDeleteClaimId = null },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             title = { Text("Delete ${target.title}?") },
             text = {
                 Text(
                     "This removes claim #${target.claimNumber} and its itemized ledger lines " +
                         "from your local vault.",
+                    modifier = Modifier.semantics { testTagsAsResourceId = true },
                 )
             },
             confirmButton = {
                 TextButton(
                     onClick = {
                         onDeleteClaim(target.id)
-                        pendingDeleteClaim = null
+                        pendingDeleteClaimId = null
                     },
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                 ) {
@@ -186,7 +228,40 @@ fun DisputeVaultScreen(
             },
             dismissButton = {
                 TextButton(
-                    onClick = { pendingDeleteClaim = null },
+                    onClick = { pendingDeleteClaimId = null },
+                    modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                ) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
+    }
+
+    if (showDeleteCloudConfirm) {
+        AlertDialog(
+            onDismissRequest = { showDeleteCloudConfirm = false },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            title = { Text("Delete Cloud Vault Account?") },
+            text = {
+                Text(
+                    "Permanently deletes your Cloud Vault Firestore records and Firebase Auth account. " +
+                        "Local claims stay on this device.",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onDeleteCloudAccount()
+                        showDeleteCloudConfirm = false
+                    },
+                    modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                ) {
+                    Text(stringResource(R.string.action_delete))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showDeleteCloudConfirm = false },
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                 ) {
                     Text(stringResource(R.string.action_cancel))
@@ -312,6 +387,7 @@ private fun CloudVaultSyncCard(
     onGoogleSignIn: () -> Unit,
     onSyncVaultNow: () -> Unit,
     onSignOut: () -> Unit,
+    onRequestDeleteCloud: () -> Unit,
 ) {
     Surface(
         shape = MaterialTheme.shapes.large,
@@ -364,6 +440,14 @@ private fun CloudVaultSyncCard(
                         modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                     ) {
                         Text(stringResource(R.string.action_sign_out))
+                    }
+                    OutlinedButton(
+                        onClick = onRequestDeleteCloud,
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .testTag("btn_delete_cloud_account"),
+                    ) {
+                        Text("Delete Cloud Data")
                     }
                 }
             }

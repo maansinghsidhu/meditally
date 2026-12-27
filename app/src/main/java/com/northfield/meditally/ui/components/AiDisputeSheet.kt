@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -25,17 +26,20 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.meditally.R
 import com.northfield.meditally.data.ai.AiAuditExtraction
 import com.northfield.meditally.data.ai.AiSourceMode
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AiDisputeSheet(
     claimTitle: String,
@@ -47,8 +51,8 @@ fun AiDisputeSheet(
     onExportPdfPacket: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var eobNotes by remember { mutableStateOf("") }
-    var editableLetter by remember(extraction) {
+    var eobNotes by rememberSaveable { mutableStateOf("") }
+    var editableLetter by rememberSaveable(extraction?.disputeLetterDraft) {
         mutableStateOf(extraction?.disputeLetterDraft.orEmpty())
     }
 
@@ -60,6 +64,7 @@ fun AiDisputeSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -114,6 +119,13 @@ fun AiDisputeSheet(
                     modifier = Modifier.fillMaxWidth(),
                 )
 
+                Text(
+                    text = "Privacy notice: Tapping Analyze transmits claim lines, notes, and any captured " +
+                        "bill frame to Google Gemini 2.5 Flash solely to generate this explanation and draft.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
                 Button(
                     onClick = { onRunExtraction(eobNotes) },
                     enabled = !isRunning,
@@ -123,7 +135,11 @@ fun AiDisputeSheet(
                         .testTag("btn_run_ai_audit"),
                 ) {
                     if (isRunning) {
-                        CircularProgressIndicator(strokeWidth = 2.dp)
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            strokeWidth = 2.dp,
+                        )
                     } else {
                         Text(stringResource(R.string.action_run_ai_extraction))
                     }

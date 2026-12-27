@@ -173,6 +173,39 @@ class CloudVaultSyncRepository(
         preferencesStore.setSyncAccount("", 0L)
     }
 
+    suspend fun deleteCloudAccountData(): CloudSyncResult = withContext(Dispatchers.IO) {
+        val user = tenantAuth()?.currentUser
+            ?: return@withContext CloudSyncResult(
+                success = false,
+                message = "No active Cloud Vault account signed in on this device.",
+            )
+        return@withContext runCatching {
+            val db = namedFirestore() ?: error("Firestore unavailable")
+            val uid = user.uid
+            val recordsRoot = db.collection("users").document(uid).collection("records")
+            for (bucket in listOf("medical_claims", "bill_line_items", "dispute_packets")) {
+                val snap = recordsRoot.document(bucket).collection("items").get().await()
+                for (doc in snap.documents) {
+                    doc.reference.delete().await()
+                }
+            }
+            db.collection("users").document(uid).collection("preferences").document("settings")
+                .delete()
+                .await()
+            user.delete().await()
+            preferencesStore.setSyncAccount("", 0L)
+            CloudSyncResult(
+                success = true,
+                message = "Deleted all Cloud Vault records and account from Firebase.",
+            )
+        }.getOrElse { err ->
+            CloudSyncResult(
+                success = false,
+                message = "Account deletion requires recent sign-in: ${err.localizedMessage ?: "Retry sign-in"}",
+            )
+        }
+    }
+
     private suspend fun pushRecords(
         db: FirebaseFirestore,
         uid: String,

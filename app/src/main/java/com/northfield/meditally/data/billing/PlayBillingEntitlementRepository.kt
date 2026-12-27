@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.meditally.BuildConfig
 import com.northfield.meditally.data.prefs.AppPreferencesStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -136,6 +137,7 @@ class PlayBillingEntitlementRepository(
     }
 
     override suspend fun setProPreviewEnabled(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         previewExplicitlyToggled.set(true)
         cachedPreviewPro = enabled
         publishStatus(

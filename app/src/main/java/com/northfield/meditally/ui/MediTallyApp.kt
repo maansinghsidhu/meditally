@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -67,9 +68,9 @@ fun MediTallyApp(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     var currentTab by rememberSaveable { mutableStateOf(initialTab) }
-    var showAddLineDialog by remember { mutableStateOf(false) }
-    var prefillAddCode by remember { mutableStateOf("") }
-    var showNewClaimDialog by remember { mutableStateOf(false) }
+    var showAddLineDialog by rememberSaveable { mutableStateOf(false) }
+    var prefillAddCode by rememberSaveable { mutableStateOf("") }
+    var showNewClaimDialog by rememberSaveable { mutableStateOf(false) }
 
     MediTallyEventsEffect(viewModel = viewModel, snackbarHostState = snackbarHostState)
 
@@ -214,6 +215,13 @@ private fun MediTallyTopBar(
             ) {
                 TextButton(
                     onClick = onTierClick,
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = if (isProUnlocked) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        },
+                    ),
                     modifier = Modifier.testTag("btn_header_tier"),
                 ) {
                     Text(
@@ -276,6 +284,7 @@ private fun MediTallyTabContent(
             onGoogleSignIn = { viewModel.signInWithGoogle(context) },
             onSyncVaultNow = viewModel::syncCloudVaultNow,
             onSignOut = viewModel::signOutCloud,
+            onDeleteCloudAccount = viewModel::deleteCloudAccount,
             onToggleDynamicColor = viewModel::toggleDynamicColor,
             onDeleteClaim = viewModel::deleteClaim,
             onOpenPrivacyPolicy = onOpenPrivacy,

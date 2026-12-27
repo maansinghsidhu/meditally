@@ -1,0 +1,42 @@
+appId: com.northfield.meditally
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "waterfall_canvas"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "btn_flag_99284"
+    direction: DOWN
+    timeout: 8000
+- tapOn:
+    id: "btn_flag_99284"
+- waitForAnimationToEnd
+- takeScreenshot: "02-flagged-er-line"
+- tapOn:
+    id: "nav_crosswalk"
+- extendedWaitUntil:
+    visible:
+      id: "input_ncci_a"
+    timeout: 5000
+- tapOn:
+    id: "input_ncci_a"
+- eraseText: 10
+- inputText: "D0210"
+- tapOn:
+    id: "input_ncci_b"
+- eraseText: 10
+- inputText: "D0274"
+- hideKeyboard
+- tapOn:
+    id: "btn_check_ncci"
+- scrollUntilVisible:
+    element:
+      id: "ncci_result_card"
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: "ncci_result_card"
+- assertVisible: ".*CONFLICT.*"
+- takeScreenshot: "02-crosswalk-ncci-conflict"

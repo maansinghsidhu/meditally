@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,14 +53,16 @@ fun CodeCrosswalkScreen(
     onOpenPaywall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedSystem by remember { mutableStateOf<CodeSystem?>(null) }
-    var ncciCodeA by remember { mutableStateOf("80053") }
-    var ncciCodeB by remember { mutableStateOf("80048") }
-    var checkedPairResult by remember {
-        mutableStateOf(NcciAndCodeCatalog.checkPairConflict("80053", "80048"))
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var selectedSystem by rememberSaveable { mutableStateOf<CodeSystem?>(null) }
+    var ncciCodeA by rememberSaveable { mutableStateOf("80053") }
+    var ncciCodeB by rememberSaveable { mutableStateOf("80048") }
+    var checkedCodeA by rememberSaveable { mutableStateOf("80053") }
+    var checkedCodeB by rememberSaveable { mutableStateOf("80048") }
+    var pairCheckedOnce by rememberSaveable { mutableStateOf(true) }
+    val checkedPairResult = remember(checkedCodeA, checkedCodeB) {
+        NcciAndCodeCatalog.checkPairConflict(checkedCodeA, checkedCodeB)
     }
-    var pairCheckedOnce by remember { mutableStateOf(true) }
 
     val matchingCodes = remember(searchQuery, selectedSystem) {
         NcciAndCodeCatalog.search(searchQuery, selectedSystem)
@@ -120,7 +123,8 @@ fun CodeCrosswalkScreen(
                     }
                     Button(
                         onClick = {
-                            checkedPairResult = NcciAndCodeCatalog.checkPairConflict(ncciCodeA, ncciCodeB)
+                            checkedCodeA = ncciCodeA
+                            checkedCodeB = ncciCodeB
                             pairCheckedOnce = true
                         },
                         modifier = Modifier
@@ -146,7 +150,8 @@ fun CodeCrosswalkScreen(
                                 text = if (rule != null) {
                                     "CONFLICT (${rule.primaryCode} + ${rule.componentCode}): ${rule.rationale}"
                                 } else {
-                                    "No NCCI bundling conflict found in offline catalog for $ncciCodeA + $ncciCodeB."
+                                    "No NCCI bundling conflict found in offline catalog for " +
+                                        "$checkedCodeA + $checkedCodeB."
                                 },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = if (rule != null) {
