@@ -206,6 +206,7 @@ fun DisputeVaultScreen(
     pendingDeleteClaim?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingDeleteClaimId = null },
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             title = { Text("Delete ${target.title}?") },
             text = {
@@ -240,6 +241,7 @@ fun DisputeVaultScreen(
     if (showDeleteCloudConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteCloudConfirm = false },
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
             containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             title = { Text("Delete Cloud Vault Account?") },
             text = {

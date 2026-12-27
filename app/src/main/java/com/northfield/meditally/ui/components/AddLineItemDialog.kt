@@ -65,6 +65,7 @@ fun AddLineItemDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         title = { Text(stringResource(R.string.add_line_item_title)) },
         text = {
@@ -198,6 +199,7 @@ fun AddLineItemDialog(
             TextButton(
                 modifier = Modifier
                     .defaultMinSize(minHeight = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
                     .testTag("btn_save_line_item"),
                 onClick = {
                     val cleanCode = code.trim().uppercase()

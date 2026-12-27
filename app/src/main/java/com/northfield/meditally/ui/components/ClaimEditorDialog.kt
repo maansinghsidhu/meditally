@@ -48,6 +48,7 @@ fun ClaimEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         title = { Text(stringResource(R.string.new_claim_title)) },
         text = {
@@ -124,6 +125,7 @@ fun ClaimEditorDialog(
             TextButton(
                 modifier = Modifier
                     .defaultMinSize(minHeight = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
                     .testTag("btn_save_claim"),
                 onClick = {
                     if (title.isBlank()) {
