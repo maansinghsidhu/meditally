@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -357,8 +357,8 @@ private fun MediTallyOverlays(
 }
 
 private fun deckNavEntries() = listOf(
-    Triple(MediTallyDeckTab.AUDIT, R.string.nav_audit, Icons.Outlined.ReceiptLong),
-    Triple(MediTallyDeckTab.CROSSWALK, R.string.nav_crosswalk, Icons.Outlined.MenuBook),
+    Triple(MediTallyDeckTab.AUDIT, R.string.nav_audit, Icons.AutoMirrored.Outlined.ReceiptLong),
+    Triple(MediTallyDeckTab.CROSSWALK, R.string.nav_crosswalk, Icons.AutoMirrored.Outlined.MenuBook),
     Triple(MediTallyDeckTab.VAULT, R.string.nav_vault, Icons.Outlined.AccountBalanceWallet),
 )
 

@@ -32,7 +32,7 @@ class OcrAndCodecTest {
         assertEquals("\"'=CMD()\"", CsvAndJsonCodec.sanitizeCsvCell("=CMD()"))
         assertEquals("\"+SUM(A1)\"".replace("\"+", "\"'+"), CsvAndJsonCodec.sanitizeCsvCell("+SUM(A1)"))
         assertEquals("\"'@IMPORT\"", CsvAndJsonCodec.sanitizeCsvCell("@IMPORT"))
-        assertEquals("\"-100\"", "\"'-100\"".takeIf { false } ?: CsvAndJsonCodec.sanitizeCsvCell("-100"))
+        assertEquals("\"'-100\"", CsvAndJsonCodec.sanitizeCsvCell("-100"))
         assertEquals("99284", CsvAndJsonCodec.sanitizeCsvCell("99284"))
     }
 
