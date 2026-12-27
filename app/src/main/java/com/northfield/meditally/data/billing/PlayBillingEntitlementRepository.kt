@@ -125,7 +125,6 @@ class PlayBillingEntitlementRepository(
     }
 
     override suspend fun setProPreviewEnabled(enabled: Boolean) {
-        preferencesStore.setProPreviewEnabled(enabled)
         cachedPreviewPro = enabled
         publishStatus(
             banner = if (enabled) {
@@ -134,6 +133,7 @@ class PlayBillingEntitlementRepository(
                 "Returned to standard entitlement mode."
             },
         )
+        preferencesStore.setProPreviewEnabled(enabled)
     }
 
     override fun launchPurchase(activity: Activity, productId: String) {

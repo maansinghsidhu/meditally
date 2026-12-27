@@ -1,13 +1,16 @@
 package com.northfield.meditally.notifications
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
@@ -120,6 +123,11 @@ object DisputeReminderScheduler {
             .addAction(0, context.getString(R.string.notif_action_mark_disputed), markPending)
             .addAction(0, context.getString(R.string.notif_action_snooze_7d), snoozePending)
             .build()
+
+        val hasPerm = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!hasPerm) return false
 
         return runCatching {
             NotificationManagerCompat.from(context).notify(notificationId, notification)
