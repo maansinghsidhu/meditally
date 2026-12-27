@@ -403,6 +403,13 @@ class MediTallyViewModel(
         }
     }
 
+    fun deleteCloudAccount() {
+        viewModelScope.launch {
+            val res = cloudSyncRepo.deleteCloudAccountData()
+            _events.emit(MediTallyUiEvent.ShowMessage(res.message))
+        }
+    }
+
     fun exportJsonBackup() {
         viewModelScope.launch(Dispatchers.IO) {
             val claims = dao.getAllClaimsOnce().map { it.toDomain() }

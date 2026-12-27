@@ -1,90 +1,107 @@
-<resources>
-    <string name="app_name">MediTally</string>
-    <string name="nav_audit">Audit Deck</string>
-    <string name="nav_crosswalk">Crosswalk</string>
-    <string name="nav_vault">Dispute Vault</string>
-    <string name="waterfall_title">EOB WATERFALL RECONCILIATION</string>
-    <string name="waterfall_balanced">Ledger balanced across all items</string>
-    <string name="ledger_swipe_hint">Swipe item to flag</string>
-    <string name="action_new_claim">New Claim</string>
-    <string name="action_add_line_item">Add Line</string>
-    <string name="action_scan_bill">Scan Bill</string>
-    <string name="action_export_csv">Export CSV</string>
-    <string name="action_ai_dispute">AI Dispute</string>
-    <string name="action_save">Save</string>
-    <string name="action_cancel">Cancel</string>
-    <string name="action_delete">Delete</string>
-    <string name="action_done">Done</string>
-    <string name="empty_claims_title">Start your first EOB audit</string>
-    <string name="empty_claims_body">Create a medical or dental claim to verify EOB math, catch duplicate CPT codes, and spot unbundled charges offline.</string>
-    <string name="empty_lines_title">No itemized charges yet</string>
-    <string name="empty_lines_body">Add CPT, HCPCS, or CDT line items manually, or scan a hospital bill or portal PDF offline.</string>
-    <string name="add_line_item_title">Add Itemized Bill Line</string>
-    <string name="new_claim_title">New Medical or Dental Claim</string>
-    <string name="field_cpt_code">CPT / HCPCS / CDT Code</string>
-    <string name="field_description">Procedure Description</string>
-    <string name="field_service_date">Service Date (YYYY-MM-DD)</string>
-    <string name="field_units">Units</string>
-    <string name="field_billed">Billed ($)</string>
-    <string name="field_contractual_adj">Plan Discount ($)</string>
-    <string name="field_plan_paid">Plan Paid ($)</string>
-    <string name="field_patient_resp">Billed You ($)</string>
-    <string name="field_out_of_network">Out-of-network provider or balance bill</string>
-    <string name="field_claim_title">Claim Title</string>
-    <string name="field_provider">Hospital / Provider</string>
-    <string name="field_insurer">Health / Dental Plan</string>
-    <string name="field_claim_number">Claim #</string>
-    <string name="field_member_name">Patient / Family Member</string>
-    <string name="scanner_sheet_title">Offline Bill &amp; Portal PDF Scanner</string>
-    <string name="scanner_sheet_subtitle">Scan with CameraX, pick a photo, or open a portal PDF. CPT codes and dollar totals stay offline on your device.</string>
-    <string name="action_camera_scan">Camera Scan</string>
-    <string name="action_pick_photo">Pick Photo</string>
-    <string name="action_import_pdf">Open PDF</string>
-    <string name="scanner_ocr_input_label">Extracted or Pasted Bill Text</string>
-    <string name="action_paste_sample_ocr">Load Sample OCR Text</string>
-    <string name="action_capture_bill_frame">Capture Bill Photo</string>
-    <string name="ncci_checker_title">NCCI Unbundling Pair Checker</string>
-    <string name="action_check_ncci_pair">Check Pair</string>
-    <string name="crosswalk_search_hint">Search CPT, HCPCS, CDT code or procedure</string>
-    <string name="filter_all">All</string>
-    <string name="deductible_tracker_title">Annual Deductible &amp; OOP-Max Tracker</string>
-    <string name="ai_dispute_sheet_title">Pro AI Cross-Match &amp; Dispute Studio</string>
-    <string name="ai_pro_gate_title">MediTally Pro Feature</string>
-    <string name="ai_pro_gate_body">Unlock Gemini 2.5 Flash multimodal bill &amp; EOB extraction, No Surprises Act dispute letters, and branded PDF packets.</string>
-    <string name="action_unlock_pro">View Pro Plans</string>
-    <string name="ai_eob_snippet_label">Optional EOB / Portal Notes for AI Cross-Match</string>
-    <string name="action_run_ai_extraction">Analyze Bill &amp; Draft Dispute Letter</string>
-    <string name="ai_dispute_letter_label">Editable Provider Dispute Letter</string>
-    <string name="action_export_dispute_pdf">Export Dispute PDF</string>
-    <string name="paywall_title">Upgrade to MediTally Pro</string>
-    <string name="paywall_subtitle">Multimodal Gemini 2.5 Flash EOB decoding, branded Provider Dispute PDF packets, family OOP tracking, and encrypted Cloud Vault sync.</string>
-    <string name="paywall_pending_notice">Your Google Play purchase is pending confirmation. Pro unlocks automatically once payment clears.</string>
-    <string name="paywall_best_value">BEST VALUE</string>
-    <string name="action_select_plan">Select</string>
-    <string name="action_restore_purchases">Restore Purchases</string>
-    <string name="paywall_qa_preview_title">QA / Offline Pro Preview</string>
-    <string name="paywall_qa_preview_subtitle">Preview Pro AI extraction and PDF packets locally when offline.</string>
-    <string name="vault_pro_summary">All core offline arithmetic checks, duplicate CPT detection, and NCCI crosswalk lookup are always free forever.</string>
-    <string name="action_manage_pro">Manage Pro Tier</string>
-    <string name="action_upgrade_pro">Upgrade to Pro</string>
-    <string name="dispute_reminders_title">30-Day Dispute Window Reminders</string>
-    <string name="action_schedule_30d">Schedule 30d Follow-Up</string>
-    <string name="action_preview_notification">Preview Action Notification</string>
-    <string name="cloud_vault_title">Optional Family Cloud Vault</string>
-    <string name="cloud_vault_optional_body">Sign in with Google only if you want multi-device encrypted family claim sync. Core audits never require login.</string>
-    <string name="cloud_vault_offline_body">Running in offline local-first mode. All claim ledgers are stored privately on this device.</string>
-    <string name="action_google_sign_in">Sign In with Google</string>
-    <string name="action_sync_now">Sync Vault Now</string>
-    <string name="action_sign_out">Sign Out</string>
-    <string name="vault_backup_settings_title">Backup, Theme &amp; Privacy</string>
-    <string name="setting_dynamic_color">Use Material You dynamic colors</string>
-    <string name="action_export_json">Export JSON</string>
-    <string name="action_import_json">Import JSON</string>
-    <string name="action_privacy_policy">Privacy Policy</string>
-    <string name="notification_channel_name">Dispute Follow-Up Windows</string>
-    <string name="notification_channel_desc">Reminders for 30-day medical billing audit follow-ups</string>
-    <string name="notif_action_mark_disputed">Mark Disputed</string>
-    <string name="notif_action_snooze_7d">Snooze 7d</string>
-    <string name="cd_toggle_flag">Flag or unflag line item for dispute</string>
-    <string name="cd_delete_line">Delete line item</string>
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" tools:ignore="UnusedResources">MediTally</string>
+    <string name="nav_audit" tools:ignore="UnusedResources">منصة التدقيق</string>
+    <string name="nav_crosswalk" tools:ignore="UnusedResources">مطابقة الرموز</string>
+    <string name="nav_vault" tools:ignore="UnusedResources">خزنة النزاعات</string>
+
+    <string name="waterfall_title" tools:ignore="UnusedResources">مطابقة بيانات EOB</string>
+    <string name="waterfall_balanced" tools:ignore="UnusedResources">دفتر الأستاذ متوازن عبر جميع العناصر</string>
+    <string name="ledger_swipe_hint" tools:ignore="UnusedResources">اسحب العنصر للإبلاغ</string>
+
+    <string name="action_new_claim" tools:ignore="UnusedResources">مطالبة جديدة</string>
+    <string name="action_add_line_item" tools:ignore="UnusedResources">إضافة بند</string>
+    <string name="action_scan_bill" tools:ignore="UnusedResources">مسح الفاتورة ضوئياً</string>
+    <string name="action_export_csv" tools:ignore="UnusedResources">تصدير CSV</string>
+    <string name="action_ai_dispute" tools:ignore="UnusedResources">نزاع الذكاء الاصطناعي</string>
+    <string name="action_save" tools:ignore="UnusedResources">حفظ</string>
+    <string name="action_cancel" tools:ignore="UnusedResources">إلغاء</string>
+    <string name="action_delete" tools:ignore="UnusedResources">حذف</string>
+    <string name="action_done" tools:ignore="UnusedResources">تم</string>
+
+    <string name="empty_claims_title" tools:ignore="UnusedResources">ابدأ تدقيق EOB الأول</string>
+    <string name="empty_claims_body" tools:ignore="UnusedResources">أنشئ مطالبة طبية أو للأسنان للتحقق من حسابات EOB، واكتشاف رموز CPT المكررة، ورصد الرسوم غير المفصلة بدون إنترنت.</string>
+    <string name="empty_lines_title" tools:ignore="UnusedResources">لا توجد بنود مفصلة بعد</string>
+    <string name="empty_lines_body" tools:ignore="UnusedResources">أضف بنود CPT أو HCPCS أو CDT يدوياً، أو امسح فاتورة المستشفى أو ملف PDF بوابتك ضوئياً بدون إنترنت.</string>
+
+    <string name="add_line_item_title" tools:ignore="UnusedResources">إضافة بند فاتورة مفصل</string>
+    <string name="new_claim_title" tools:ignore="UnusedResources">مطالبة طبية أو أسنان جديدة</string>
+    <string name="field_cpt_code" tools:ignore="UnusedResources">رمز CPT / HCPCS / CDT</string>
+    <string name="field_description" tools:ignore="UnusedResources">وصف الإجراء</string>
+    <string name="field_service_date" tools:ignore="UnusedResources">تاريخ الخدمة (YYYY-MM-DD)</string>
+    <string name="field_units" tools:ignore="UnusedResources">الوحدات</string>
+    <string name="field_billed" tools:ignore="UnusedResources">المبلغ المفوتر ($)</string>
+    <string name="field_contractual_adj" tools:ignore="UnusedResources">خصم الخطة ($)</string>
+    <string name="field_plan_paid" tools:ignore="UnusedResources">ما دفته الخطة ($)</string>
+    <string name="field_patient_resp" tools:ignore="UnusedResources">مسؤوليتك ($)</string>
+    <string name="field_out_of_network" tools:ignore="UnusedResources">مقدم خدمة خارج الشبكة أو فاتورة رصيد</string>
+    <string name="field_claim_title" tools:ignore="UnusedResources">عنوان المطالبة</string>
+    <string name="field_provider" tools:ignore="UnusedResources">المستشفى / مقدم الخدمة</string>
+    <string name="field_insurer" tools:ignore="UnusedResources">خطة التأمين الصحي / الأسنان</string>
+    <string name="field_claim_number" tools:ignore="UnusedResources">رقم المطالبة</string>
+    <string name="field_member_name" tools:ignore="UnusedResources">المريض / أفراد العائلة</string>
+
+    <string name="scanner_sheet_title" tools:ignore="UnusedResources">ماسح الفواتير وملفات PDF بدون إنترنت</string>
+    <string name="scanner_sheet_subtitle" tools:ignore="UnusedResources">امسح ضوئياً باستخدام CameraX، أو اختر صورة، أو افتح ملف PDF. تبقى رموز CPT وإجمالي الدولارات على جهازك.</string>
+    <string name="action_camera_scan" tools:ignore="UnusedResources">مسح الكاميرا</string>
+    <string name="action_pick_photo" tools:ignore="UnusedResources">اختر صورة</string>
+    <string name="action_import_pdf" tools:ignore="UnusedResources">فتح ملف PDF</string>
+    <string name="scanner_ocr_input_label" tools:ignore="UnusedResources">نص الفاتورة المستخرج أو الملصق</string>
+    <string name="action_paste_sample_ocr" tools:ignore="UnusedResources">تحميل نص OCR تجريبي</string>
+    <string name="action_capture_bill_frame" tools:ignore="UnusedResources">التقاط صورة الفاتورة</string>
+
+    <string name="ncci_checker_title" tools:ignore="UnusedResources">تدقيق أزواج NCCI</string>
+    <string name="action_check_ncci_pair" tools:ignore="UnusedResources">تحقق من الزوج</string>
+    <string name="crosswalk_search_hint" tools:ignore="UnusedResources">ابحث عن رمز CPT أو HCPCS أو CDT أو إجراء</string>
+    <string name="filter_all" tools:ignore="UnusedResources">الكل</string>
+    <string name="deductible_tracker_title" tools:ignore="UnusedResources">متعقب الخصم السنوي والحد الأقصى للنفقات</string>
+
+    <string name="ai_dispute_sheet_title" tools:ignore="UnusedResources">استوديو مطابقة ونزاعات الذكاء الاصطناعي الاحترافي</string>
+    <string name="ai_pro_gate_title" tools:ignore="UnusedResources">ميزة MediTally Pro</string>
+    <string name="ai_pro_gate_body" tools:ignore="UnusedResources">افتح استخراج الفواتير وEOB متعدد الوسائط عبر Gemini 2.5 Flash، وخطابات النزاع لقانون عدم المفاجأة، وحزم PDF ذات العلامة التجارية.</string>
+    <string name="action_unlock_pro" tools:ignore="UnusedResources">عرض خطط Pro</string>
+    <string name="ai_eob_snippet_label" tools:ignore="UnusedResources">ملاحظات EOB أو البوابة اختياري مطابقة الذكاء الاصطناعي</string>
+    <string name="action_run_ai_extraction" tools:ignore="UnusedResources">تحليل الفاتورة وصياغة خطاب النزاع</string>
+    <string name="ai_privacy_notice" tools:ignore="UnusedResources">إشعار الخصوصية: يؤدي النقر فوق تحليل إلى إرسال بنود المطالبة والملاحظات وإطار الفاتورة إلى Google Gemini 2.5 Flash حصرياً لإنشاء هذا التفسير والمسودة.</string>
+    <string name="ai_dispute_letter_label" tools:ignore="UnusedResources">خطاب نزاع مقدم الخدمة القابل للتعديل</string>
+    <string name="action_export_dispute_pdf" tools:ignore="UnusedResources">تصدير PDF النزاع</string>
+
+    <string name="paywall_title" tools:ignore="UnusedResources">الترقية إلى MediTally Pro</string>
+    <string name="paywall_subtitle" tools:ignore="UnusedResources">فك تشفير EOB عبر Gemini 2.5 Flash، وحزم PDF لنزاعات مقدمي الخدمات، وتتبع النفقات العائلية، ومزامنة خزنة السحابة المشفرة.</string>
+    <string name="paywall_pending_notice" tools:ignore="UnusedResources">عملية الشراء في Google Play تنتظر التأكيد. تفتح ميزات Pro تلقائياً بمجرد إتمام الدفع.</string>
+    <string name="paywall_best_value" tools:ignore="UnusedResources">أفضل قيمة</string>
+    <string name="action_select_plan" tools:ignore="UnusedResources">اختيار</string>
+    <string name="action_restore_purchases" tools:ignore="UnusedResources">استعادة المشتريات</string>
+    <string name="paywall_auto_renewal_notice" tools:ignore="UnusedResources">تتجدد الاشتراكات الشهرية والسنوية تلقائياً عبر Google Play ما لم يتم إلغاؤها قبل 24 ساعة على الأقل من التجديد. الشراء مدى الحياة هو عملية شراء لمرة واحدة غير متجددة.</string>
+    <string name="paywall_qa_preview_title" tools:ignore="UnusedResources">معاينة QA / Pro بدون إنترنت</string>
+    <string name="paywall_qa_preview_subtitle" tools:ignore="UnusedResources">معاينة استخراج الذكاء الاصطناعي Pro وحزم PDF محلياً عند عدم الاتصال بالإنترنت.</string>
+
+    <string name="vault_pro_summary" tools:ignore="UnusedResources">جميع عمليات التحقق الحسابية بدون إنترنت، واكتشاف رموز CPT المكررة، والبحث في NCCI مجانية بالكامل للأبد.</string>
+    <string name="action_manage_pro" tools:ignore="UnusedResources">إدارة فئة Pro</string>
+    <string name="action_upgrade_pro" tools:ignore="UnusedResources">الترقية إلى Pro</string>
+    <string name="dispute_reminders_title" tools:ignore="UnusedResources">تذكيرات نافذة النزاع لمدة 30 يوماً</string>
+    <string name="action_schedule_30d" tools:ignore="UnusedResources">جدولة متابعة 30 يوماً</string>
+    <string name="action_preview_notification" tools:ignore="UnusedResources">معاينة إشعار الإجراء</string>
+    <string name="cloud_vault_title" tools:ignore="UnusedResources">خزنة سحابية عائلية اختيارية</string>
+    <string name="cloud_vault_optional_body" tools:ignore="UnusedResources">تسجيل الدخول بـ Google فقط إذا كنت تريد مزامنة المطالبات العائلية المشفرة عبر أجهزة متعددة. التدقيق الأساسي لا يتطلب تسجيل الدخول أبداً.</string>
+    <string name="cloud_vault_offline_body" tools:ignore="UnusedResources">يعمل في وضع الأولوية المحلية بدون إنترنت. يتم تخزين جميع دفاتر المطالبات بخصوصية على هذا الجهاز.</string>
+    <string name="action_google_sign_in" tools:ignore="UnusedResources">تسجيل الدخول باستخدام Google</string>
+    <string name="action_sync_now" tools:ignore="UnusedResources">مزامنة الخزنة الآن</string>
+    <string name="action_sign_out" tools:ignore="UnusedResources">تسجيل الخروج</string>
+    <string name="action_delete_cloud_data" tools:ignore="UnusedResources">حذف بيانات السحابة</string>
+    <string name="dialog_delete_cloud_title" tools:ignore="UnusedResources">حذف حساب الخزنة السحابية؟</string>
+    <string name="dialog_delete_cloud_body" tools:ignore="UnusedResources">يحذف سجلات Firestore وحساب Firebase Auth للخزنة السحابية نهائياً. تبقى المطالبات المحلية على هذا الجهاز.</string>
+    <string name="vault_backup_settings_title" tools:ignore="UnusedResources">النسخ الاحتياطي، المظهر والخصوصية</string>
+    <string name="setting_dynamic_color" tools:ignore="UnusedResources">استخدام ألوان Material You الديناميكية</string>
+    <string name="action_export_json" tools:ignore="UnusedResources">تصدير JSON</string>
+    <string name="action_import_json" tools:ignore="UnusedResources">استيراد JSON</string>
+    <string name="action_privacy_policy" tools:ignore="UnusedResources">سياسة الخصوصية</string>
+
+    <string name="notification_channel_name" tools:ignore="UnusedResources">فترات متابعة النزاعات</string>
+    <string name="notification_channel_desc" tools:ignore="UnusedResources">تذكيرات لمتابعة تدقيق الفواتير الطبية لمدة 30 يوماً</string>
+    <string name="notif_action_mark_disputed" tools:ignore="UnusedResources">تحديد كمتنازع عليه</string>
+    <string name="notif_action_snooze_7d" tools:ignore="UnusedResources">غفوة 7 أيام</string>
+
+    <string name="cd_toggle_flag" tools:ignore="UnusedResources">وضع علامة أو إلغاء العلامة للبند للنزاع</string>
+    <string name="cd_delete_line" tools:ignore="UnusedResources">حذف البند</string>
 </resources>

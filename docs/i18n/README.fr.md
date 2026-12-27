@@ -1,18 +1,16 @@
-# MediTally [FR]
+# MediTally — Application d\'Audit de Factures Médicales et EOB (`com.northfield.meditally`)
 
-# MediTally — Medical Bill & EOB Audit App (`com.northfield.meditally`)
+**MediTally** est une application Android hors ligne de haute qualité développée par **Northfield Software LTD** pour rapprocher les factures détaillées d'hôpitaux, de cliniques et de dentistes avec les déclarations d'explication des prestations (EOB).
 
-**MediTally** is a bespoke, offline-first Android application built by **Northfield Software LTD** for reconciling itemized hospital, clinic, and dental bills against Explanation of Benefits (EOB) statements.
+## Fonctionnalités Clés
+- **Moteur de Rapprochement et d'Arithmétique EOB Hors Ligne :** Utilise des calculs mathématiques exacts en centimes entiers (`Facturé - Remise du Régime - Payé par le Régime == Quote-part Patient`) pour détecter instantanément les surfacturations sans accès Internet.
+- **Détecteur de CPT/CDT Dupliqués et de Dégroupage NCCI :** Signale les codes de procédure en double exacts à la même date, les excès d'unités pour une seule consultation, les paires groupées de style NCCI (`80053`/`80048`, `93000`/`93005`, `D0210`/`D0274`, etc.) et les anomalies de facturation de solde hors réseau de la loi No Surprises Act.
+- **Cascade EOB Interactive sur Canvas Compose :** Touchez les colonnes et glissez pour marquer les lignes afin de voir les économies contestées s'animer en direct.
+- **Correspondance CPT/HCPCS/CDT Hors Ligne et Vérificateur de Paires NCCI :** Recherchez plus de 30 codes courants d'hôpitaux, d'urgences, de laboratoires, d'imagerie et dentaires en langage clair.
+- **Superpouvoirs Natifs Android :** Récepteur de PDF et d'images Partager / Ouvrir avec (`PdfRenderer` + OCR local ML Kit), notifications riches avec actions `Marquer comme Contesté` et `Reporter 7d` pour les délais de facturation de 30 jours, et un widget d'écran d'accueil Jetpack Glance.
+- **MediTally Pro (Google Play Billing v8) :** Débloque l'extraction multimodale de factures et d'EOB via Gemini 2.5 Flash avec Firebase AI Logic, des dossiers de litige PDF personnalisés pour les prestataires et la connexion Google optionnelle + synchronisation de coffre familial Cloud Firestore cloisonnée par locataire.
 
-## Core Capabilities
-- **Offline EOB Arithmetic & Reconciliation Engine:** Uses exact integer-cent math (`Billed - Contractual Adjustment - Plan Paid == Patient Responsibility`) to catch overcharges instantly without internet access.
-- **Duplicate CPT/CDT & NCCI Unbundling Detector:** Flags exact duplicate procedure codes on the same date, single-encounter unit overages, NCCI-style bundled pairs (`80053`/`80048`, `93000`/`93005`, `D0210`/`D0274`, etc.), and out-of-network No Surprises Act balance-bill anomalies.
-- **Interactive Compose Canvas EOB Waterfall:** Tap columns and swipe-to-flag line items to watch disputed savings animate live.
-- **Offline CPT/HCPCS/CDT Crosswalk & NCCI Pair Checker:** Search 30+ common hospital, ER, lab, imaging, and dental codes in plain English.
-- **Native Android Superpowers:** Share-Sheet / Open-With PDF & Image receiver (`PdfRenderer` + on-device ML Kit OCR), Rich Notifications with `Mark Disputed` and `Snooze 7d` actions for 30-day billing windows, and a Jetpack Glance home-screen widget.
-- **MediTally Pro (Google Play Billing v8):** Unlocks multimodal Gemini 2.5 Flash bill & EOB extraction via Firebase AI Logic, branded Provider Dispute PDF packets, and optional Google Sign-In + tenant-scoped Cloud Firestore family vault sync.
-
-## Architecture & Build
-- **Package ID:** `com.northfield.meditally`
-- **SDK:** `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`, JDK 17
-- **Tech Stack:** Kotlin, Jetpack Compose Material 3, Room, DataStore, WorkManager, Glance, CameraX, ML Kit, Play Billing `8.0.0`, Firebase AI Logic (`gemini-2.5-flash`).
+## Architecture et Build
+- **ID de Paquet :** `com.northfield.meditally`
+- **SDK :** `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`, JDK 17
+- **Pile Technologique :** Kotlin, Jetpack Compose Material 3, Room, DataStore, WorkManager, Glance, CameraX, ML Kit, Play Billing `8.0.0`, Firebase AI Logic (`gemini-2.5-flash`).

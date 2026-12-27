@@ -40,11 +40,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -55,7 +59,7 @@ import com.northfield.meditally.domain.OcrBillParser
 import com.northfield.meditally.domain.ParsedBillCandidate
 import com.northfield.meditally.ui.theme.TabularMonoNumberStyle
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun BillScannerSheet(
     initialOcrText: String,
@@ -72,8 +76,8 @@ fun BillScannerSheet(
                 PackageManager.PERMISSION_GRANTED,
         )
     }
-    var showLiveCamera by remember { mutableStateOf(false) }
-    var rawText by remember(initialOcrText) { mutableStateOf(initialOcrText) }
+    var showLiveCamera by rememberSaveable { mutableStateOf(false) }
+    var rawText by rememberSaveable(initialOcrText) { mutableStateOf(initialOcrText) }
     val candidates = remember(rawText) { OcrBillParser.extractCandidates(rawText) }
 
     val cameraPermissionLauncher = rememberLauncherForActivityResult(
@@ -103,6 +107,7 @@ fun BillScannerSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

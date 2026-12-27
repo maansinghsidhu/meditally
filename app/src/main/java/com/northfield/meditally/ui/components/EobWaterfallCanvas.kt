@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +41,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.meditally.R
 import com.northfield.meditally.domain.ClaimAuditSummary
@@ -64,7 +67,7 @@ fun EobWaterfallCanvasCard(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
-    var selectedBucket by remember { mutableIntStateOf(4) }
+    var selectedBucket by rememberSaveable { mutableIntStateOf(4) }
 
     val buckets = remember(summary) {
         listOf(
@@ -123,8 +126,8 @@ fun EobWaterfallCanvasCard(
     )
 
     val gridLineColor = MaterialTheme.colorScheme.outlineVariant
-    val billedColor = MaterialTheme.colorScheme.outline
-    val discountColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+    val billedColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val discountColor = MaterialTheme.colorScheme.outline
     val allowedColor = MaterialTheme.colorScheme.tertiary
     val planPaidColor = MaterialTheme.colorScheme.primary
     val discrepancyColor = MaterialTheme.colorScheme.secondary
@@ -300,13 +303,17 @@ fun EobWaterfallCanvasCard(
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },
-                            maxLines = 1,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = MoneyCents.format(bucket.amountCents),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center,
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }

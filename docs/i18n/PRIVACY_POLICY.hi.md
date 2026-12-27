@@ -1,22 +1,21 @@
-# Privacy Policy [HI]
+# MediTally गोपनीयता नीति
 
-# MediTally Privacy Policy
+**विकासकर्ता:** Northfield Software LTD (Maani Singh)  
+**पता:** 89 Queens Head Road, Birmingham, UK  
+**संपर्क ईमेल:** maanindersinghsidhu@gmail.com  
+**ऑनलाइन नीति:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#meditally
 
-**Developer:** Northfield Software LTD (Maani Singh)  
-**Address:** 89 Queens Head Road, Birmingham, UK  
-**Contact Email:** maanindersinghsidhu@gmail.com  
-**Online Policy:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#meditally
+## 1. लोकल-फर्स्ट मेडिकल और डेंटल बिल गोपनीयता
+MediTally आपके एंड्रॉइड डिवाइस पर पूरी तरह से ऑफ़लाइन मदवार बिल अंकगणित सत्यापन, डुप्लिकेट CPT/CDT पहचान, NCCI-शैली अनबंडलिंग जांच और ऑन-डिवाइस OCR निष्कर्षण करता है। आपके दावे, लाइन आइटम और स्कैन किए गए पोर्टल PDF डिफ़ॉल्ट रूप से स्थानीय Room स्टोरेज में रहते हैं।
 
-## 1. Local-First Medical & Dental Billing Privacy
-MediTally performs itemized bill arithmetic verification, duplicate CPT/CDT detection, NCCI-style unbundling checks, and on-device OCR extraction entirely offline on your Android device. Your claims, line items, and scanned portal PDFs remain in local Room storage by default.
+## 2. वैकल्पिक क्लाउड सिंक, बिलिंग और Firebase AI Logic (Pro)
+- **शून्य जबरन लॉगिन:** अस्पताल के बिलों या EOB का ऑडिट करने के लिए आपको कभी भी खाते की आवश्यकता नहीं होती है।
+- **Google Play Billing:** सदस्यता और आजीवन खरीदारी सीधे Google Play बिलिंग लाइब्रेरी द्वारा संसाधित की जाती है; MediTally भुगतान कार्ड विवरण एकत्र किए बिना केवल स्थानीय हकदारी स्थिति संग्रहीत करता है।
+- **वैकल्पिक Google साइन-इन:** यदि आप पारिवारिक क्लाउड तिजोरी सिंक का विकल्प चुनते हैं, तो प्रमाणीकरण आपके निजी टेनेंट (`meditally-dfpmb`) पर केंद्रित Google Credential Manager का उपयोग करता है और आपके उपयोगकर्ता-स्वामित्व वाले Firestore पथ (`/users/{uid}/...`) पर केवल आपके दावा रिकॉर्ड को सिंक करता है।
+- **वैकल्पिक Gemini 2.5 Flash विश्लेषण:** जब आप प्रो मोड में स्पष्ट रूप से 'बिल का विश्लेषण करें' टैप करते हैं, तो इस स्पष्टीकरण और मसौदे को उत्पन्न करने के लिए केवल Google Gemini 2.5 Flash पर चयनित दावा पाठ या बिल छवि डेटा प्रेषित किया जाता है।
 
-## 2. Optional Cloud Sync & Firebase AI Logic (Pro)
-- **Zero Forced Login:** You never need an account to audit hospital bills or EOBs.
-- **Optional Google Sign-In:** If you opt in to Family Cloud Vault Sync, authentication uses Google Credential Manager scoped to your private tenant (`meditally-dfpmb`) and syncs only your claim records to your user-owned Firestore path (`/users/{uid}/...`).
-- **Optional Gemini 2.5 Flash Analysis:** When you explicitly tap Analyze Bill in Pro mode, selected claim text or bill image data is transmitted via Firebase AI Logic (`gemini-2.5-flash`) solely to return your structured CPT summary and dispute letter draft.
+## 3. शून्य तृतीय-पक्ष विज्ञापन ट्रैकर्स
+MediTally में शून्य विज्ञापन SDK, शून्य तृतीय-पक्ष व्यवहार विश्लेषण शामिल हैं, और यह कभी भी व्यक्तिगत स्वास्थ्य या बिलिंग जानकारी को बेचता या साझा नहीं करता है।
 
-## 3. Zero Third-Party Ad Trackers
-MediTally contains zero advertising SDKs, zero third-party behavioral analytics, and never sells or shares personal health or billing information.
-
-## 4. Data Export & Deletion
-You may export your data anytime as CSV, JSON, or PDF, or delete claims permanently from the Dispute Vault. To request cloud record deletion, contact `maanindersinghsidhu@gmail.com`.
+## 4. डेटा निर्यात और विलोपन
+आप किसी भी समय अपने डेटा को CSV, JSON या PDF के रूप में निर्यात कर सकते हैं, विवाद तिजोरी से दावों को स्थायी रूप से हटा सकते हैं, या विवाद तिजोरी ("क्लाउड डेटा हटाएं") के भीतर सीधे अपने क्लाउड तिजोरी खाते और Firestore रिकॉर्ड को हटा सकते हैं। आप `maanindersinghsidhu@gmail.com` पर ईमेल करके क्लाउड रिकॉर्ड विलोपन का अनुरोध भी कर सकते हैं।

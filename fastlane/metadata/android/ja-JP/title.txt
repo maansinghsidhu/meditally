@@ -1,1 +1,1 @@
-MediTally: 医療費請求＆EOB監査
+MediTally: 医療費・EOB監査

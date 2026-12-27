@@ -1,1 +1,1 @@
-MediTally: 의료 청구 및 EOB 감사
+MediTally: 의료비 및 EOB 감사

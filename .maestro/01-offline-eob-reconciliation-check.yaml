@@ -1,0 +1,64 @@
+appId: com.northfield.meditally
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "waterfall_canvas"
+    timeout: 10000
+- assertVisible: "EOB WATERFALL RECONCILIATION"
+- takeScreenshot: "01-audit-deck-waterfall"
+- scrollUntilVisible:
+    element:
+      id: "btn_add_line_item"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "btn_add_line_item"
+- extendedWaitUntil:
+    visible:
+      id: "input_cpt_code"
+    timeout: 5000
+- tapOn:
+    id: "input_cpt_code"
+- inputText: "99214"
+- tapOn:
+    id: "input_description"
+- inputText: "Office Visit Level 4"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_billed"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "input_billed"
+- inputText: "320.00"
+- tapOn:
+    id: "input_adj"
+- eraseText: 8
+- inputText: "120.00"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_paid"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "input_paid"
+- eraseText: 8
+- inputText: "160.00"
+- tapOn:
+    id: "input_patient_resp"
+- inputText: "110.00"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_line_item"
+- scrollUntilVisible:
+    element:
+      id: "line_item_99214"
+    direction: DOWN
+    timeout: 8000
+- assertVisible:
+    id: "line_item_99214"
+- takeScreenshot: "01-reconciliation-line-added"

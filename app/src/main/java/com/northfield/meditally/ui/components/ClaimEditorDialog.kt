@@ -16,39 +16,46 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.meditally.R
 import com.northfield.meditally.domain.MedicalClaim
 import java.time.LocalDate
 import java.util.UUID
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ClaimEditorDialog(
     onDismiss: () -> Unit,
     onCreate: (MedicalClaim) -> Unit,
 ) {
-    var title by remember { mutableStateOf("") }
-    var providerName by remember { mutableStateOf("") }
-    var insurerName by remember { mutableStateOf("") }
-    var claimNumber by remember { mutableStateOf("") }
-    var memberName by remember { mutableStateOf("Primary Member") }
-    var serviceDate by remember { mutableStateOf(LocalDate.now().toString()) }
-    var isOon by remember { mutableStateOf(false) }
-    var errorMsg by remember { mutableStateOf<String?>(null) }
+    var title by rememberSaveable { mutableStateOf("") }
+    var providerName by rememberSaveable { mutableStateOf("") }
+    var insurerName by rememberSaveable { mutableStateOf("") }
+    var claimNumber by rememberSaveable { mutableStateOf("") }
+    var memberName by rememberSaveable { mutableStateOf("Primary Member") }
+    var serviceDate by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
+    var isOon by rememberSaveable { mutableStateOf(false) }
+    var errorMsg by rememberSaveable { mutableStateOf<String?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         title = { Text(stringResource(R.string.new_claim_title)) },
         text = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .semantics { testTagsAsResourceId = true }
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -118,6 +125,7 @@ fun ClaimEditorDialog(
             TextButton(
                 modifier = Modifier
                     .defaultMinSize(minHeight = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
                     .testTag("btn_save_claim"),
                 onClick = {
                     if (title.isBlank()) {

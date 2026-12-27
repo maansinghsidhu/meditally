@@ -103,6 +103,12 @@ android {
         buildConfig = true
     }
 
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     packaging {
         jniLibs {
             useLegacyPackaging = false
@@ -136,6 +142,11 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
     arg("room.incremental", "true")
     arg("room.generateKotlin", "true")
+}
+
+// Prevent kspDebugKotlin and kspReleaseKotlin from writing Room 1.json concurrently under parallel builds.
+tasks.matching { it.name == "kspReleaseKotlin" }.configureEach {
+    mustRunAfter("kspDebugKotlin")
 }
 
 dependencies {

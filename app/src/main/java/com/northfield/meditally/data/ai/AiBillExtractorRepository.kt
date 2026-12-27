@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+@Serializable
 enum class AiSourceMode {
     GEMINI_2_5_FLASH_LIVE,
     OFFLINE_ENGINE_PREVIEW,

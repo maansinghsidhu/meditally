@@ -1,0 +1,72 @@
+appId: com.northfield.meditally
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "waterfall_canvas"
+    timeout: 10000
+- tapOn:
+    id: "nav_vault"
+- extendedWaitUntil:
+    visible:
+      id: "btn_open_paywall"
+    timeout: 5000
+- tapOn:
+    id: "btn_open_paywall"
+- extendedWaitUntil:
+    visible:
+      id: "paywall_tier_banner"
+    timeout: 5000
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "switch_pro_preview"
+- waitForAnimationToEnd
+- assertVisible: ".*MediTally Pro \\(QA Preview\\).*"
+- scrollUntilVisible:
+    element:
+      id: "btn_paywall_done"
+    direction: UP
+    timeout: 5000
+- tapOn:
+    id: "btn_paywall_done"
+- extendedWaitUntil:
+    visible:
+      id: "vault_tier_label"
+    timeout: 5000
+- assertVisible: "MediTally Pro (QA Preview)"
+- takeScreenshot: "03-pro-tier-unlocked"
+- tapOn:
+    id: "nav_audit"
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_dispute"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "btn_ai_dispute"
+- extendedWaitUntil:
+    visible:
+      id: "btn_run_ai_audit"
+    timeout: 5000
+- tapOn:
+    id: "btn_run_ai_audit"
+- extendedWaitUntil:
+    visible:
+      id: "ai_letter_preview"
+    timeout: 10000
+- assertVisible:
+    id: "ai_letter_preview"
+- takeScreenshot: "03-ai-dispute-draft"
+- scrollUntilVisible:
+    element:
+      id: "btn_generate_pdf_from_ai"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "btn_generate_pdf_from_ai"
+- waitForAnimationToEnd
+- takeScreenshot: "03-dispute-pdf-share"

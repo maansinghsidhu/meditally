@@ -62,6 +62,7 @@
     <string name="action_unlock_pro">View Pro Plans</string>
     <string name="ai_eob_snippet_label">Optional EOB / Portal Notes for AI Cross-Match</string>
     <string name="action_run_ai_extraction">Analyze Bill &amp; Draft Dispute Letter</string>
+    <string name="ai_privacy_notice">Privacy notice: Tapping Analyze transmits claim lines, notes, and any captured bill frame to Google Gemini 2.5 Flash solely to generate this explanation and draft.</string>
     <string name="ai_dispute_letter_label">Editable Provider Dispute Letter</string>
     <string name="action_export_dispute_pdf">Export Dispute PDF</string>
 
@@ -71,6 +72,7 @@
     <string name="paywall_best_value">BEST VALUE</string>
     <string name="action_select_plan">Select</string>
     <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="paywall_auto_renewal_notice">Monthly and annual subscriptions renew automatically via Google Play unless canceled at least 24 hours before renewal in Google Play Subscriptions. Lifetime is a single non-renewing purchase.</string>
     <string name="paywall_qa_preview_title">QA / Offline Pro Preview</string>
     <string name="paywall_qa_preview_subtitle">Preview Pro AI extraction and PDF packets locally when offline.</string>
 
@@ -86,6 +88,9 @@
     <string name="action_google_sign_in">Sign In with Google</string>
     <string name="action_sync_now">Sync Vault Now</string>
     <string name="action_sign_out">Sign Out</string>
+    <string name="action_delete_cloud_data">Delete Cloud Data</string>
+    <string name="dialog_delete_cloud_title">Delete Cloud Vault Account?</string>
+    <string name="dialog_delete_cloud_body">Permanently deletes your Cloud Vault Firestore records and Firebase Auth account. Local claims stay on this device.</string>
     <string name="vault_backup_settings_title">Backup, Theme &amp; Privacy</string>
     <string name="setting_dynamic_color">Use Material You dynamic colors</string>
     <string name="action_export_json">Export JSON</string>

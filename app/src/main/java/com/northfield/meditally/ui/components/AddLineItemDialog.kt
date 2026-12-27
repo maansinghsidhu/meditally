@@ -2,6 +2,8 @@ package com.northfield.meditally.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -21,11 +23,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.meditally.R
@@ -36,6 +42,7 @@ import com.northfield.meditally.domain.NcciAndCodeCatalog
 import java.time.LocalDate
 import java.util.UUID
 
+@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AddLineItemDialog(
     claimId: String,
@@ -44,29 +51,35 @@ fun AddLineItemDialog(
     onSave: (BillingLineItem) -> Unit,
 ) {
     val prefillEntry = remember(prefillCode) { NcciAndCodeCatalog.findByCode(prefillCode) }
-    var code by remember { mutableStateOf(prefillCode.ifBlank { "" }) }
-    var codeSystem by remember { mutableStateOf(prefillEntry?.system ?: CodeSystem.CPT) }
-    var description by remember { mutableStateOf(prefillEntry?.title ?: "") }
-    var serviceDate by remember { mutableStateOf(LocalDate.now().toString()) }
-    var unitsText by remember { mutableStateOf("1") }
-    var billedText by remember { mutableStateOf("") }
-    var adjText by remember { mutableStateOf("0.00") }
-    var planPaidText by remember { mutableStateOf("0.00") }
-    var patientRespText by remember { mutableStateOf("") }
-    var isOon by remember { mutableStateOf(false) }
-    var errorText by remember { mutableStateOf<String?>(null) }
+    var code by rememberSaveable(prefillCode) { mutableStateOf(prefillCode.ifBlank { "" }) }
+    var codeSystem by rememberSaveable(prefillCode) { mutableStateOf(prefillEntry?.system ?: CodeSystem.CPT) }
+    var description by rememberSaveable(prefillCode) { mutableStateOf(prefillEntry?.title ?: "") }
+    var serviceDate by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
+    var unitsText by rememberSaveable { mutableStateOf("1") }
+    var billedText by rememberSaveable { mutableStateOf("") }
+    var adjText by rememberSaveable { mutableStateOf("0.00") }
+    var planPaidText by rememberSaveable { mutableStateOf("0.00") }
+    var patientRespText by rememberSaveable { mutableStateOf("") }
+    var isOon by rememberSaveable { mutableStateOf(false) }
+    var errorText by rememberSaveable { mutableStateOf<String?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
         title = { Text(stringResource(R.string.add_line_item_title)) },
         text = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .semantics { testTagsAsResourceId = true }
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
                     CodeSystem.entries.forEach { system ->
                         FilterChip(
                             selected = codeSystem == system,
@@ -186,6 +199,7 @@ fun AddLineItemDialog(
             TextButton(
                 modifier = Modifier
                     .defaultMinSize(minHeight = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
                     .testTag("btn_save_line_item"),
                 onClick = {
                     val cleanCode = code.trim().uppercase()

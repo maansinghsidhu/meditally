@@ -1,18 +1,16 @@
-# MediTally [HI]
+# MediTally — मेडिकल बिल और EOB ऑडिट ऐप (`com.northfield.meditally`)
 
-# MediTally — Medical Bill & EOB Audit App (`com.northfield.meditally`)
+**MediTally** को **Northfield Software LTD** द्वारा अस्पताल, क्लिनिक और दंत चिकित्सा बिलों की EOB (लाभ स्पष्टीकरण) बयानों के साथ मिलान करने के लिए एक विशिष्ट, ऑफ़लाइन-प्रथम एंड्रॉइड एप्लिकेशन के रूप में विकसित किया गया है।
 
-**MediTally** is a bespoke, offline-first Android application built by **Northfield Software LTD** for reconciling itemized hospital, clinic, and dental bills against Explanation of Benefits (EOB) statements.
+## मुख्य विशेषताएं
+- **ऑफ़लाइन EOB अंकगणित और मिलान इंजन:** इंटरनेट कनेक्शन के बिना अधिक शुल्कों का तुरंत पता लगाने के लिए सटीक पूर्णांक सेंट गणित (`बिल किया गया - योजना छूट - योजना भुगतान == आपका भुगतान`) का उपयोग करता है।
+- **डुप्लिकेट CPT/CDT और NCCI अनबंडलिंग डिटेक्टर:** एक ही तिथि पर सटीक डुप्लिकेट प्रक्रिया कोड, एकल-मुलाकात इकाई ओवर-एज, NCCI-शैली बंडल जोड़े (`80053`/`80048`, `93000`/`93005`, `D0210`/`D0274`, आदि), और नेटवर्क-बाहर नो सरप्राइजेस एक्ट बैलेंस-बिल विसंगतियों को चिह्नित करता है।
+- **इंटरैक्टिव कंपोज कैनवास EOB वॉटरफॉल:** विवादित बचत को लाइव एनिमेटेड देखने के लिए कॉलम टैप करें और लाइन आइटम को स्वाइप-टू-फ्लैग करें।
+- **ऑफ़लाइन CPT/HCPCS/CDT क्रॉसवॉक और NCCI पेयर चेकर:** सादे अंग्रेजी में 30+ सामान्य अस्पताल, ER, लैब, इमेजिंग और डेंटल कोड खोजें।
+- **मूल एंड्रॉइड महाशक्तियाँ:** शेयर-शीट / ओपन-विद PDF और इमेज रीडर (`PdfRenderer` + ऑन-डिवाइस ML Kit OCR), `विवादित के रूप में चिह्नित करें` और `7 दिन स्नूज़` क्रियाओं के साथ रिच नोटिफिकेशन, और Jetpack Glance होम-स्क्रीन विजेट।
+- **MediTally Pro (Google Play Billing v8):** Firebase AI Logic के माध्यम से मल्टीमॉडल Gemini 2.5 Flash बिल और EOB निष्कर्षण, ब्रांडेड प्रदाता विवाद PDF पैकेट, और वैकल्पिक Google साइन-इन + टेनेंट-स्कोप्ड क्लाउड Firestore पारिवारिक तिजोरी सिंक को अनलॉक करता है।
 
-## Core Capabilities
-- **Offline EOB Arithmetic & Reconciliation Engine:** Uses exact integer-cent math (`Billed - Contractual Adjustment - Plan Paid == Patient Responsibility`) to catch overcharges instantly without internet access.
-- **Duplicate CPT/CDT & NCCI Unbundling Detector:** Flags exact duplicate procedure codes on the same date, single-encounter unit overages, NCCI-style bundled pairs (`80053`/`80048`, `93000`/`93005`, `D0210`/`D0274`, etc.), and out-of-network No Surprises Act balance-bill anomalies.
-- **Interactive Compose Canvas EOB Waterfall:** Tap columns and swipe-to-flag line items to watch disputed savings animate live.
-- **Offline CPT/HCPCS/CDT Crosswalk & NCCI Pair Checker:** Search 30+ common hospital, ER, lab, imaging, and dental codes in plain English.
-- **Native Android Superpowers:** Share-Sheet / Open-With PDF & Image receiver (`PdfRenderer` + on-device ML Kit OCR), Rich Notifications with `Mark Disputed` and `Snooze 7d` actions for 30-day billing windows, and a Jetpack Glance home-screen widget.
-- **MediTally Pro (Google Play Billing v8):** Unlocks multimodal Gemini 2.5 Flash bill & EOB extraction via Firebase AI Logic, branded Provider Dispute PDF packets, and optional Google Sign-In + tenant-scoped Cloud Firestore family vault sync.
-
-## Architecture & Build
-- **Package ID:** `com.northfield.meditally`
+## वास्तुकला और निर्माण
+- **पैकेज आईडी:** `com.northfield.meditally`
 - **SDK:** `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`, JDK 17
-- **Tech Stack:** Kotlin, Jetpack Compose Material 3, Room, DataStore, WorkManager, Glance, CameraX, ML Kit, Play Billing `8.0.0`, Firebase AI Logic (`gemini-2.5-flash`).
+- **तकनीक स्टैक:** Kotlin, Jetpack Compose Material 3, Room, DataStore, WorkManager, Glance, CameraX, ML Kit, Play Billing `8.0.0`, Firebase AI Logic (`gemini-2.5-flash`).
